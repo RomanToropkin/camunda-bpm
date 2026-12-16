@@ -191,7 +191,7 @@
           <artifactId>maven-surefire-plugin</artifactId>
           <version>${plugin.version.surefire}</version>
           <configuration>
-            <runOrder>hourly</runOrder>
+            <runOrder>balanced</runOrder>
             <systemPropertyVariables>
               <myWorkingDir>${project.build.directory}</myWorkingDir>
             </systemPropertyVariables>
@@ -208,7 +208,7 @@
           <version>${plugin.version.failsafe}</version>
           <configuration>
             <argLine>-Xmx968m</argLine>
-            <runOrder>hourly</runOrder>
+            <runOrder>balanced</runOrder>
           </configuration>
           <executions>
               <execution>

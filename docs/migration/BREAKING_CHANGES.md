@@ -34,3 +34,6 @@ _Pending tasks — will be updated as packages and APIs change._
 - Plugin baseline: compiler 3.16.0, surefire/failsafe 3.6.1, enforcer 3.6.3, resources 3.5.0, jar/war 3.5.1, javadoc 3.12.0, shade 3.6.2, source 3.4.0.
 - Dependency baseline: Spring Boot 4.2.0, Spring Framework 7.1.0, Jakarta EE 11.0.0, Jackson 2.21.8 (Camunda API/Spin/REST; Jackson 3.1.8 reserved for Boot), Hibernate 7.4.15.Final, HikariCP 7.1.0, SLF4J 2.0.20, Logback 1.6.6, JUnit 4.13.2, JUnit Jupiter 6.1.3, Mockito 5.24.0, AssertJ 3.27.7, Groovy 5.1.3, GraalJS 25.6.5.1, Jersey 4.0.3, RESTEasy 7.0.7.Final, Quarkus 4.0.2, WildFly 42.0.1.Final, Tomcat 11.0.27, Testcontainers 2.0.5, Selenium 4.51.0.
 - `jakarta.xml.bind-api` 4.0.5 and `jakarta.activation-api` 2.1.4 are managed explicitly in `camunda-core-internal-dependencies` because `jakarta.jakartaee-bom:11.0.0` no longer manages the XML Bind API and pins Activation to 2.1.3.
+- Surefire/Failsafe `runOrder` changed from the removed `hourly` value to `balanced` for Surefire 3.6.1.
+- ArchUnit baseline raised to 1.5.1 to read Java 25 class files.
+- GraalJS 25.6.5.1 publishes `org.graalvm.js:js` as a POM aggregator; depend on it with `<type>pom</type>` alongside `org.graalvm.js:js-scriptengine`.
