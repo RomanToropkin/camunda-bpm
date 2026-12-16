@@ -21,13 +21,14 @@ This document records removed artifacts, API/package changes, and configuration 
 
 ## Удалённые артефакты
 
-_Pending tasks — will be updated as modules are removed._
+- `org.camunda.spin:camunda-spin-dataformat-xml-dom` (javax) removed; use `org.camunda.spin:camunda-spin-dataformat-xml-dom-jakarta`. `camunda-spin-dataformat-all` now shades the Jakarta variant.
 
 ## Изменения API/пакетов
 
 - `org.camunda.bpm.application.impl.ServletProcessApplication` and `ServletProcessApplicationDeployer` now implement the Jakarta Servlet API (`jakarta.servlet.ServletContextListener` / `jakarta.servlet.ServletContainerInitializer`); `EjbProcessApplication` and `EjbProcessApplicationReference` use `jakarta.ejb.*`; engine JTA classes use `jakarta.transaction.*`.
 - `JakartaServletProcessApplication`, `JakartaServletProcessApplicationDeployer`, `JakartaEjbProcessApplication`, `JakartaEjbProcessApplicationReference`, and `JakartaClassLoaderUtil` are deprecated aliases; use the non-prefixed types, which are now Jakarta-only.
 - `ClassLoaderUtil.getServletContextClassloader` now accepts `jakarta.servlet.ServletContextEvent`. `SecurityManager`/`AccessController` handling was removed from `ClassLoaderUtil` and `JakartaClassLoaderUtil`; `JuelScriptEngine` always registers `lang:import`.
+- Spin XML mappings and the external task client XML data format use Jakarta XML Bind (`jakarta.xml.bind.*`) annotations/API instead of `javax.xml.bind.*`.
 
 ## Конфигурация
 
@@ -41,3 +42,4 @@ _Pending tasks — will be updated as modules are removed._
 - GraalJS 25.6.5.1 publishes `org.graalvm.js:js` as a POM aggregator; depend on it with `<type>pom</type>` alongside `org.graalvm.js:js-scriptengine`.
 - `camunda-engine` uses Jakarta EE 11 provided APIs (`jakarta.servlet-api`, `jakarta.ejb-api`, `jakarta.transaction-api`) and no longer depends on JBoss JavaEE 6 or Geronimo JTA specs; OSGi imports use `jakarta.*`.
 - Testcontainers 2.0.5 module artifacts use the `testcontainers-` prefix (`testcontainers-mysql`, `testcontainers-postgresql`, `testcontainers-mssqlserver`).
+- JAXB runtime 4.0.5, Jakarta XML Bind API 4.0.5, and Jakarta Activation 2.1.4 are managed centrally. Spin/Connect tests use Mockito 5.24.0 and WireMock 2.27.2; PowerMock was removed from Spin, along with the obsolete `DataFormatLoadingTest` that was already excluded on Java 9+.

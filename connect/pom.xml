@@ -21,9 +21,9 @@
   <properties>
     <commons-codec.version>1.15</commons-codec.version>
     <connect.version.old>7.23.0</connect.version.old>
-    <mockito.version>1.9.5</mockito.version>
-    <wiremock.version>1.58</wiremock.version>
-    <maven-bundle-plugin.version>5.1.1</maven-bundle-plugin.version>
+    <mockito.version>${version.mockito}</mockito.version>
+    <wiremock.version>${version.wiremock}</wiremock.version>
+    <maven-bundle-plugin.version>${plugin.version.maven-bundle}</maven-bundle-plugin.version>
 
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <additionalparam>-Xdoclint:none</additionalparam>
@@ -97,7 +97,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>2.17</version>
+          <version>${plugin.version.surefire}</version>
           <configuration>
             <redirectTestOutputToFile>true</redirectTestOutputToFile>
           </configuration>

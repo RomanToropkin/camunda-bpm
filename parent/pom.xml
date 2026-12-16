@@ -57,6 +57,7 @@
     <version.xml.jaxb-impl4>4.0.5</version.xml.jaxb-impl4>
     <version.jakarta.xml.bind-api>4.0.5</version.jakarta.xml.bind-api>
     <version.jakarta.activation-api>2.1.4</version.jakarta.activation-api>
+    <version.jaxb.runtime>4.0.5</version.jaxb.runtime>
     <version.httpclient5>5.4.3</version.httpclient5>
     <version.httpcore5>5.3.4</version.httpcore5>
     <version.cronutils>9.2.1</version.cronutils>
