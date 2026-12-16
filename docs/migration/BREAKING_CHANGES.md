@@ -25,7 +25,9 @@ _Pending tasks — will be updated as modules are removed._
 
 ## Изменения API/пакетов
 
-_Pending tasks — will be updated as packages and APIs change._
+- `org.camunda.bpm.application.impl.ServletProcessApplication` and `ServletProcessApplicationDeployer` now implement the Jakarta Servlet API (`jakarta.servlet.ServletContextListener` / `jakarta.servlet.ServletContainerInitializer`); `EjbProcessApplication` and `EjbProcessApplicationReference` use `jakarta.ejb.*`; engine JTA classes use `jakarta.transaction.*`.
+- `JakartaServletProcessApplication`, `JakartaServletProcessApplicationDeployer`, `JakartaEjbProcessApplication`, `JakartaEjbProcessApplicationReference`, and `JakartaClassLoaderUtil` are deprecated aliases; use the non-prefixed types, which are now Jakarta-only.
+- `ClassLoaderUtil.getServletContextClassloader` now accepts `jakarta.servlet.ServletContextEvent`. `SecurityManager`/`AccessController` handling was removed from `ClassLoaderUtil` and `JakartaClassLoaderUtil`; `JuelScriptEngine` always registers `lang:import`.
 
 ## Конфигурация
 
@@ -37,3 +39,5 @@ _Pending tasks — will be updated as packages and APIs change._
 - Surefire/Failsafe `runOrder` changed from the removed `hourly` value to `balanced` for Surefire 3.6.1.
 - ArchUnit baseline raised to 1.5.1 to read Java 25 class files.
 - GraalJS 25.6.5.1 publishes `org.graalvm.js:js` as a POM aggregator; depend on it with `<type>pom</type>` alongside `org.graalvm.js:js-scriptengine`.
+- `camunda-engine` uses Jakarta EE 11 provided APIs (`jakarta.servlet-api`, `jakarta.ejb-api`, `jakarta.transaction-api`) and no longer depends on JBoss JavaEE 6 or Geronimo JTA specs; OSGi imports use `jakarta.*`.
+- Testcontainers 2.0.5 module artifacts use the `testcontainers-` prefix (`testcontainers-mysql`, `testcontainers-postgresql`, `testcontainers-mssqlserver`).
