@@ -667,10 +667,6 @@
         <jdk>[17,)</jdk>
       </activation>
 
-      <properties>
-        <version.spring.framework>${version.spring.framework6}</version.spring.framework>
-      </properties>
-
       <dependencies>
         <dependency>
           <groupId>org.springframework</groupId>
