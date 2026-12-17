@@ -88,7 +88,7 @@
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-rest-core</artifactId>
+        <artifactId>camunda-engine-rest-core-jakarta</artifactId>
         <scope>provided</scope>
       </dependency>
     </dependencies>
