@@ -37,9 +37,7 @@ import org.camunda.bpm.spring.boot.starter.security.oauth2.AbstractSpringSecurit
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -48,10 +46,12 @@ import org.springframework.security.oauth2.client.authentication.OAuth2Authentic
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+import org.springframework.web.client.RestTemplate;
 
 @AutoConfigureMockMvc
 @TestPropertySource("/oauth2-mock.properties")
@@ -65,13 +65,14 @@ public class CamundaIdentityProviderIT extends AbstractSpringSecurityIT {
   private MockMvc mockMvc;
 
   @Autowired
-  private TestRestTemplate restTemplate;
-
-  @Autowired
   private ClientRegistrationRepository registrations;
 
-  @MockBean
+  @MockitoBean
   private OAuth2AuthorizedClientService authorizedClientService;
+
+  private ResponseEntity<String> getForEntity(String url) {
+    return new RestTemplate().getForEntity(url, String.class);
+  }
 
   public static OAuth2IdentityProvider spiedIdentityProvider = spy(new OAuth2IdentityProvider());
 
@@ -93,7 +94,7 @@ public class CamundaIdentityProviderIT extends AbstractSpringSecurityIT {
     doAnswer(resultCaptor).when(spiedIdentityProvider).createUserQuery();
 
     // when calling rest api
-    ResponseEntity<String> entity = restTemplate.getForEntity(baseUrl + "/engine-rest/user/", String.class);
+    ResponseEntity<String> entity = getForEntity(baseUrl + "/engine-rest/user/");
 
     // then identity provider does fallback to db provider
     assertThat(entity.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -113,7 +114,7 @@ public class CamundaIdentityProviderIT extends AbstractSpringSecurityIT {
     doAnswer(resultCaptor).when(spiedIdentityProvider).createGroupQuery();
 
     // when calling rest api
-    ResponseEntity<String> entity = restTemplate.getForEntity(baseUrl + "/engine-rest/group/", String.class);
+    ResponseEntity<String> entity = getForEntity(baseUrl + "/engine-rest/group/");
 
     // then identity provider does fallback to db provider
     assertThat(entity.getStatusCode()).isEqualTo(HttpStatus.OK);
