@@ -30,7 +30,6 @@ import jakarta.resource.spi.LocalTransaction;
 import jakarta.resource.spi.ManagedConnection;
 import jakarta.resource.spi.ManagedConnectionMetaData;
 import javax.security.auth.Subject;
-import javax.transaction.xa.XAResource;
 
 import org.camunda.bpm.container.ExecutorService;
 import org.camunda.bpm.container.impl.threading.ra.JcaExecutorServiceConnector;
@@ -121,7 +120,7 @@ public class JcaExecutorServiceManagedConnection implements ManagedConnection {
     throw new NotSupportedException("LocalTransaction not supported");
   }
 
-  public XAResource getXAResource() throws ResourceException {
+  public javax.transaction.xa.XAResource getXAResource() throws ResourceException {
     throw new NotSupportedException("GetXAResource not supported not supported");
   }
 

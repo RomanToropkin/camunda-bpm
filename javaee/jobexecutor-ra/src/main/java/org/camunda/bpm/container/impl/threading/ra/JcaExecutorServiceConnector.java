@@ -29,8 +29,6 @@ import jakarta.resource.spi.ResourceAdapter;
 import jakarta.resource.spi.ResourceAdapterInternalException;
 import jakarta.resource.spi.TransactionSupport;
 import jakarta.resource.spi.endpoint.MessageEndpointFactory;
-import javax.transaction.xa.XAResource;
-
 import org.camunda.bpm.container.impl.threading.ra.commonj.CommonJWorkManagerExecutorService;
 import org.camunda.bpm.container.impl.threading.ra.inflow.JobExecutionHandler;
 import org.camunda.bpm.container.impl.threading.ra.inflow.JobExecutionHandlerActivation;
@@ -166,7 +164,7 @@ public class JcaExecutorServiceConnector implements ResourceAdapter, Serializabl
 
   // unsupported (No TX Support) ////////////////////////////////////////////
 
-  public XAResource[] getXAResources(ActivationSpec[] specs) throws ResourceException {
+  public javax.transaction.xa.XAResource[] getXAResources(ActivationSpec[] specs) throws ResourceException {
     log.finest("getXAResources()");
     return null;
   }
