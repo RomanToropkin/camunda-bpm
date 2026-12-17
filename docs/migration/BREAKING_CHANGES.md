@@ -23,6 +23,7 @@ This document records removed artifacts, API/package changes, and configuration 
 
 - `org.camunda.spin:camunda-spin-dataformat-xml-dom` (javax) removed; use `org.camunda.spin:camunda-spin-dataformat-xml-dom-jakarta`. `camunda-spin-dataformat-all` now shades the Jakarta variant.
 - javax REST artifacts `org.camunda.bpm:camunda-engine-rest-core` and `org.camunda.bpm:camunda-engine-rest` were removed; use `camunda-engine-rest-core-jakarta` and `camunda-engine-rest-jakarta`.
+- javax CDI artifact `org.camunda.bpm:camunda-engine-cdi` was removed; use `camunda-engine-cdi-jakarta`.
 
 ## Изменения API/пакетов
 
@@ -31,6 +32,7 @@ This document records removed artifacts, API/package changes, and configuration 
 - `ClassLoaderUtil.getServletContextClassloader` now accepts `jakarta.servlet.ServletContextEvent`. `SecurityManager`/`AccessController` handling was removed from `ClassLoaderUtil` and `JakartaClassLoaderUtil`; `JuelScriptEngine` always registers `lang:import`.
 - Spin XML mappings and the external task client XML data format use Jakarta XML Bind (`jakarta.xml.bind.*`) annotations/API instead of `javax.xml.bind.*`.
 - REST API resources and providers are canonical Jakarta sources (`jakarta.ws.rs.*`, `jakarta.servlet.*`); Jakarta REST 4.0, Jakarta Servlet 6.1, Jersey 4.0.3, and RESTEasy 7.0.7.Final. The `wildfly-compatibility` profile now uses the same RESTEasy 7.0.7.Final line.
+- CDI integration is canonical Jakarta CDI 4.1 (`jakarta.enterprise.*`, `jakarta.inject.*`); `CdiResolver` returns `null` for the EL 6 removed `getFeatureDescriptors` delegate while still satisfying Camunda JUEL's abstract resolver contract.
 
 ## Конфигурация
 
@@ -46,3 +48,4 @@ This document records removed artifacts, API/package changes, and configuration 
 - Testcontainers 2.0.5 module artifacts use the `testcontainers-` prefix (`testcontainers-mysql`, `testcontainers-postgresql`, `testcontainers-mssqlserver`).
 - JAXB runtime 4.0.5, Jakarta XML Bind API 4.0.5, and Jakarta Activation 2.1.4 are managed centrally. Spin/Connect tests use Mockito 5.24.0 and WireMock 2.27.2; PowerMock was removed from Spin, along with the obsolete `DataFormatLoadingTest` that was already excluded on Java 9+.
 - REST integration tests run with RESTEasy Undertow (RESTEasy 7 no longer publishes `resteasy-netty4`) and with the test JVM timezone fixed to UTC.
+- CDI tests run on Weld 6.0.5.Final with Arquillian Weld Embedded 4.0.1.Final and `arquillian-junit-container` 1.10.2.Final on JDK 25.
