@@ -35,6 +35,11 @@
       <artifactId>java-uuid-generator</artifactId>
     </dependency>
 
+    <dependency>
+      <groupId>jakarta.el</groupId>
+      <artifactId>jakarta.el-api</artifactId>
+    </dependency>
+
     <!-- Quarkus dependencies -->
     <dependency>
       <groupId>io.quarkus</groupId>

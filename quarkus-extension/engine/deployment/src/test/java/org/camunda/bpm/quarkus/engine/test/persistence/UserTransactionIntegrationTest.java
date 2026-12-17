@@ -16,7 +16,7 @@
  */
 package org.camunda.bpm.quarkus.engine.test.persistence;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.delegate.DelegateExecution;
 import org.camunda.bpm.engine.delegate.JavaDelegate;
@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 public class UserTransactionIntegrationTest {
 
   @RegisterExtension
-  static QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  static QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class));
 
   @Inject

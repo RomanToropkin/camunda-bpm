@@ -19,7 +19,7 @@ package org.camunda.bpm.quarkus.engine.test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.camunda.bpm.engine.impl.test.TestHelper.waitForJobExecutorToProcessAllJobs;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
@@ -43,7 +43,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 public class ManagedJobExecutorTest {
 
   @RegisterExtension
-  static final QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  static final QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .withConfigurationResource("org/camunda/bpm/quarkus/engine/test/config/" +
                                      "job-executor-application.properties")
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class));

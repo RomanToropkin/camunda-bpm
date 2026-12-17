@@ -16,11 +16,10 @@
  */
 package org.camunda.bpm.quarkus.engine.test.lookup;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import org.camunda.bpm.quarkus.engine.test.helper.ProcessEngineAwareExtension;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.camunda.bpm.engine.cdi.impl.util.ProgrammaticBeanLookup;
@@ -28,7 +27,6 @@ import org.camunda.bpm.engine.cdi.impl.util.ProgrammaticBeanLookup;
 import jakarta.annotation.Priority;
 import jakarta.enterprise.context.Dependent;
 import jakarta.enterprise.inject.Alternative;
-import jakarta.enterprise.inject.Specializes;
 import jakarta.inject.Named;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,13 +38,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ProgrammaticBeanLookupTest {
 
   @RegisterExtension
-  static final QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  static final QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .withConfigurationResource("application.properties")
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class)
           .addClass(TestBean.class)
           .addClass(OtherTestBean.class)
           .addClass(AlternativeTestBean.class)
-          .addClass(SpecializedTestBean.class)
           .addClass(BeanWithProducerMethods.class));
 
   @Test
@@ -59,13 +56,6 @@ public class ProgrammaticBeanLookupTest {
   public void shouldFindAlternative() {
     Object lookup = ProgrammaticBeanLookup.lookup("otherTestBean");
     assertThat(lookup).isInstanceOf(AlternativeTestBean.class);
-  }
-
-  @Test
-  @Disabled("specialization not supported")
-  public void shouldFindSpecialization() {
-    Object lookup = ProgrammaticBeanLookup.lookup("specializedTestBean");
-    assertThat(lookup).isInstanceOf(SpecializedTestBean.class);
   }
 
   @Test
@@ -88,11 +78,6 @@ public class ProgrammaticBeanLookupTest {
   @Named("otherTestBean")
   @Dependent
   public static class AlternativeTestBean extends OtherTestBean {
-  }
-
-  @Dependent
-  @Specializes
-  public static class SpecializedTestBean extends TestBean {
   }
 
 }

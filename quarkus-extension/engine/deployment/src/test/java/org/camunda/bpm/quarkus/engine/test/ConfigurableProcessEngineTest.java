@@ -16,8 +16,13 @@
  */
 package org.camunda.bpm.quarkus.engine.test;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.bootstrap.app.AdditionalDependency;
+import io.quarkus.bootstrap.app.QuarkusBootstrap;
+import io.quarkus.test.QuarkusExtensionTest;
+import java.net.URISyntaxException;
+import java.nio.file.Path;
 import org.camunda.bpm.engine.ProcessEngine;
+import org.camunda.bpm.impl.juel.jakarta.el.ExpressionFactory;
 import org.camunda.bpm.quarkus.engine.extension.QuarkusProcessEngineConfiguration;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
@@ -33,10 +38,25 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class ConfigurableProcessEngineTest {
 
   @RegisterExtension
-  static final QuarkusUnitTest unitTest = new QuarkusUnitTest()
+  static final QuarkusExtensionTest unitTest = new QuarkusExtensionTest()
+      .addBootstrapCustomizer(ConfigurableProcessEngineTest::addShadedJuelJar)
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class)
                                     .addClass(MyConfig.class))
       .withConfigurationResource("application.properties");
+
+  /**
+   * Quarkus test bootstrap resolves workspace modules from their unshaded {@code target/classes}
+   * directory. The {@code camunda-juel} artifact is shaded and relocates the Jakarta EL API, so the
+   * shaded archive has to take precedence over the workspace classes.
+   */
+  public static void addShadedJuelJar(QuarkusBootstrap.Builder builder) {
+    try {
+      Path juelJar = Path.of(ExpressionFactory.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      builder.addAdditionalApplicationArchive(new AdditionalDependency(juelJar, false, false));
+    } catch (URISyntaxException e) {
+      throw new IllegalStateException("Failed to locate shaded camunda-juel archive", e);
+    }
+  }
 
   @ApplicationScoped
   static class MyConfig {

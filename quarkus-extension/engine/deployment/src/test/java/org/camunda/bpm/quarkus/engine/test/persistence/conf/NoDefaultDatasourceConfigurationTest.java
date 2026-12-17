@@ -16,7 +16,7 @@
  */
 package org.camunda.bpm.quarkus.engine.test.persistence.conf;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import org.camunda.bpm.engine.ProcessEngine;
 import org.camunda.bpm.quarkus.engine.test.helper.ProcessEngineAwareExtension;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class NoDefaultDatasourceConfigurationTest {
 
   @RegisterExtension
-  static QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  static QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .withConfigurationResource("org/camunda/bpm/quarkus/engine/test/persistence/conf/secondary-datasource-application.properties")
       .assertException(throwable -> assertThat(throwable)
           .hasMessage("No bean found for required type [interface io.agroal.api.AgroalDataSource] and qualifiers [[@jakarta.enterprise.inject.Default()]]")

@@ -50,7 +50,7 @@ quarkus.camunda.datasource=my-datasource
 ### Local Build
 
 #### Executing the Tests
-```mvn clean install -Pquarkus-tests```
+```mvn clean install```
 
 
 ---------

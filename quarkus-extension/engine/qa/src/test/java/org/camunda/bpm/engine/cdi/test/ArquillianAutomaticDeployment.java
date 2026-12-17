@@ -16,22 +16,38 @@
  */
 package org.camunda.bpm.engine.cdi.test;
 
+import java.io.File;
+import java.net.URISyntaxException;
+import org.camunda.bpm.impl.juel.jakarta.el.ExpressionFactory;
 import org.jboss.arquillian.container.test.api.DeploymentConfiguration;
 import org.jboss.arquillian.container.test.api.DeploymentConfiguration.DeploymentContentBuilder;
 import org.jboss.arquillian.container.test.spi.client.deployment.AutomaticDeployment;
 import org.jboss.arquillian.test.spi.TestClass;
 import org.jboss.shrinkwrap.api.ShrinkWrap;
-import org.jboss.shrinkwrap.api.spec.JavaArchive;
+import org.jboss.shrinkwrap.api.spec.WebArchive;
 
 public class ArquillianAutomaticDeployment implements AutomaticDeployment {
 
   @Override
   public DeploymentConfiguration generateDeploymentScenario(TestClass testClass) {
-    JavaArchive jar = ShrinkWrap.create(JavaArchive.class)
+    WebArchive archive = ShrinkWrap.create(WebArchive.class)
         .addPackages(true, this.getClass().getPackage())
         .addAsResource("application.properties");
 
-    return new DeploymentContentBuilder(jar).get();
+    // Quarkus ArC does not support CDI Full @Specializes; the corresponding test is excluded in surefire
+    archive.delete("WEB-INF/classes/org/camunda/bpm/engine/cdi/test/impl/beans/SpecializedTestBean.class");
+    archive.delete("WEB-INF/classes/org/camunda/bpm/engine/cdi/test/impl/util/ProgrammaticBeanLookupTest.class");
+
+    // Quarkus test bootstrap resolves workspace modules from their unshaded target/classes
+    // directory. The shaded camunda-juel archive has to take precedence over the workspace classes.
+    try {
+      File juelJar = new File(ExpressionFactory.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      archive.addAsLibrary(juelJar);
+    } catch (URISyntaxException e) {
+      throw new IllegalStateException("Failed to locate shaded camunda-juel archive", e);
+    }
+
+    return new DeploymentContentBuilder(archive).get();
   }
 
 }
