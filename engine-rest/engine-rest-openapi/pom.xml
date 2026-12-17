@@ -19,17 +19,16 @@
     <generated-directory>${project.build.directory}/generated-sources/openapi-json</generated-directory>
     <generated-file>openapi.json</generated-file>
 
-    <openapi.generator.version>4.2.3</openapi.generator.version>
+    <openapi.generator.version>7.13.0</openapi.generator.version>
     <!-- properties versions used by the openapi client -->
     <!-- update them during openapi.generator version update  -->
-    <gson-fire-version>1.8.3</gson-fire-version>
-    <swagger-core-version>1.5.22</swagger-core-version>
-    <okhttp-version>3.14.2</okhttp-version>
-    <gson-version>2.8.9</gson-version>
+    <gson-fire-version>1.9.0</gson-fire-version>
+    <okhttp-version>4.12.0</okhttp-version>
+    <gson-version>2.10.1</gson-version>
     <commons-lang3-version>3.18.0</commons-lang3-version>
-    <maven-plugin-version>1.0.0</maven-plugin-version>
-    <javax-annotation-version>1.0</javax-annotation-version>
-    <junit-version>4.13.1</junit-version>
+    <jackson-databind-nullable-version>0.2.6</jackson-databind-nullable-version>
+    <jakarta-annotation-version>3.0.0</jakarta-annotation-version>
+    <openapi-wiremock-version>3.13.2</openapi-wiremock-version>
   </properties>
 
   <dependencies>
@@ -48,10 +47,16 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.github.tomakehurst</groupId>
-      <artifactId>wiremock</artifactId>
-      <version>${version.wiremock}</version>
+      <groupId>org.wiremock</groupId>
+      <artifactId>wiremock-jetty12</artifactId>
+      <version>${openapi-wiremock-version}</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>javax.xml.bind</groupId>
+          <artifactId>jaxb-api</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.assertj</groupId>
@@ -62,19 +67,6 @@
 
     <!-- dependencies required by the openapi client -->
     <!-- update them during openapi-generator-maven-plugin version update  -->
-    <dependency>
-      <groupId>io.swagger</groupId>
-      <artifactId>swagger-annotations</artifactId>
-      <version>${swagger-core-version}</version>
-      <scope>test</scope>
-    </dependency>
-    <!-- @Nullable annotation -->
-    <dependency>
-      <groupId>com.google.code.findbugs</groupId>
-      <artifactId>jsr305</artifactId>
-      <version>3.0.2</version>
-      <scope>test</scope>
-    </dependency>
     <dependency>
       <groupId>com.squareup.okhttp3</groupId>
       <artifactId>okhttp</artifactId>
@@ -106,16 +98,21 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>javax.annotation</groupId>
-      <artifactId>jsr250-api</artifactId>
-      <version>${javax-annotation-version}</version>
+      <groupId>jakarta.annotation</groupId>
+      <artifactId>jakarta.annotation-api</artifactId>
+      <version>${jakarta-annotation-version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.openapitools</groupId>
+      <artifactId>jackson-databind-nullable</artifactId>
+      <version>${jackson-databind-nullable-version}</version>
       <scope>test</scope>
     </dependency>
     <!-- test dependencies -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>${junit-version}</version>
       <scope>test</scope>
     </dependency>
 
@@ -212,8 +209,10 @@
               <inputSpec>${generated-directory}/${generated-file}</inputSpec>
               <output>${project.build.directory}/camunda-openapi-client</output>
               <generatorName>java</generatorName>
+              <library>okhttp-gson</library>
               <configOptions>
                 <dateLibrary>legacy</dateLibrary>
+                <useJakartaEe>true</useJakartaEe>
               </configOptions>
             </configuration>
           </execution>
