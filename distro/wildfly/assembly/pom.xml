@@ -30,7 +30,7 @@
       <groupId>org.wildfly</groupId>
       <artifactId>wildfly-dist</artifactId>
       <version>${version.wildfly}</version>
-      <type>tar.gz</type>
+      <type>zip</type>
     </dependency>
 
     <dependency>
@@ -55,7 +55,8 @@
     
     <dependency>
       <groupId>org.camunda.bpm</groupId>
-      <artifactId>camunda-engine-spring-6</artifactId>
+      <artifactId>camunda-engine-spring-7</artifactId>
+      <version>${project.version}</version>
     </dependency>
     
     <dependency>
@@ -109,6 +110,7 @@
     <dependency>
       <groupId>org.graalvm.js</groupId>
       <artifactId>js</artifactId>
+      <type>pom</type>
     </dependency>
     <dependency>
       <groupId>org.graalvm.js</groupId>

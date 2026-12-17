@@ -26,7 +26,7 @@
   <dependencies>
     <dependency>
       <groupId>org.camunda.bpm.webapp</groupId>
-      <artifactId>camunda-webapp</artifactId>
+      <artifactId>camunda-webapp-jakarta</artifactId>
       <version>${project.version}</version>
       <type>war</type>
       <scope>runtime</scope>

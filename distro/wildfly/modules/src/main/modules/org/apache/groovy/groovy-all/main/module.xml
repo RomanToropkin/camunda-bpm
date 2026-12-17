@@ -10,7 +10,13 @@
   </resources>
 
   <dependencies>
-    <module name="javax.api" />
+    <module name="java.base" />
+    <module name="java.desktop" />
+    <module name="java.logging" />
+    <module name="java.management" />
+    <module name="java.naming" />
+    <module name="java.sql" />
+    <module name="java.xml" />
     <module name="sun.jdk" />
     <module name="org.camunda.spin.camunda-spin-core" />
   </dependencies>

@@ -27,7 +27,6 @@
 
     <!-- wildfly -->
     <wildfly.runtime.location>../wildfly-runtime/target/server/wildfly-${version.wildfly}</wildfly.runtime.location>
-    <wildfly26.runtime.location>../wildfly26-runtime/target/wildfly-${version.wildfly26}</wildfly26.runtime.location>
 
     <jboss.http.port>38080</jboss.http.port>
     <jboss.ajp.port>38009</jboss.ajp.port>
@@ -49,7 +48,6 @@
     <tomcat.server.port>48005</tomcat.server.port>
 
     <tomcat.runtime.location>../tomcat-runtime/target/server/apache-tomcat-${version.tomcat}</tomcat.runtime.location>
-    <tomcat9.runtime.location>../tomcat9-runtime/target/server/apache-tomcat-${version.tomcat9}</tomcat9.runtime.location>
 
   </properties>
 
@@ -78,9 +76,7 @@
       </activation>
       <modules>
         <module>wildfly-runtime</module>
-        <module>wildfly26-runtime</module>
         <module>tomcat-runtime</module>
-        <module>tomcat9-runtime</module>
         <module>integration-tests-webapps</module>
         <module>integration-tests-engine</module>
         <module>test-db-util</module>
@@ -108,26 +104,6 @@
       </modules>
     </profile>
     
-    <profile>
-      <id>wildfly26</id>
-      <modules>
-        <module>wildfly26-runtime</module>
-      </modules>
-    </profile>
-    <profile>
-      <id>wildfly26-domain</id>
-      <modules>
-        <module>wildfly26-runtime</module>
-      </modules>
-    </profile>
-
-    <profile>
-      <id>tomcat9</id>
-      <modules>
-        <module>tomcat9-runtime</module>
-      </modules>
-    </profile>
-
     <profile>
       <id>tomcat</id>
       <modules>

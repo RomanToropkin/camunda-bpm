@@ -45,8 +45,11 @@ rem # Specify options to pass to the Java VM. Note, there are some additional
 rem # options that are always passed by run.bat.
 rem #
 
-rem # JVM memory allocation pool parameters - modify as appropriate.
-set "JAVA_OPTS=-Xms512m -Xmx768m -XX:MetaspaceSize=128M -XX:MaxMetaspaceSize=256m"
+if "x%JBOSS_JAVA_SIZING%" == "x" (
+    rem # JVM memory allocation pool parameters - modify as appropriate.
+    set "JBOSS_JAVA_SIZING=-Xms64M -Xmx512M"
+)
+set "JAVA_OPTS=%JBOSS_JAVA_SIZING%"
 
 rem # Prefer IPv4
 set "JAVA_OPTS=%JAVA_OPTS% -Djava.net.preferIPv4Stack=true"
@@ -54,6 +57,8 @@ set "JAVA_OPTS=%JAVA_OPTS% -Djava.net.preferIPv4Stack=true"
 rem # Make Byteman classes visible in all module loaders
 rem # This is necessary to inject Byteman rules into AS7 deployments
 set "JAVA_OPTS=%JAVA_OPTS% -Djboss.modules.system.pkgs=org.jboss.byteman"
+
+set "JAVA_OPTS=%JAVA_OPTS% -Djava.awt.headless=true"
 
 rem # Sample JPDA settings for remote socket debugging
 rem set "JAVA_OPTS=%JAVA_OPTS% -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n"
@@ -72,17 +77,23 @@ rem # Uncomment to run server in debug mode
 rem set "DEBUG_MODE=true"
 rem set "DEBUG_PORT=8787"
 
-rem # Uncomment this to run with a security manager enabled
-rem set "SECMGR=true"
-
 rem # Uncomment this out to control garbage collection logging
 rem set "GC_LOG=true"
 
 rem # Uncomment and edit to use a custom java.security file to override all the Java security properties
 rem set "JAVA_OPTS=%JAVA_OPTS% -Djava.security.properties==C:\path\to\custom\java.security"
 
+rem # Uncomment the following line to disable jdk.serialFilter settings
+rem set "DISABLE_JDK_SERIAL_FILTER=true"
+
 :JAVA_OPTS_SET
 
 rem # Uncomment to add a Java agent. If an agent is added to the module options, then jboss-modules.jar is added as an agent
-rem # on the JVM. This allows things like the log manager or security manager to be configured before the agent is invoked.
+rem # on the JVM. This allows things like the log manager to be configured before the agent is invoked.
 rem set "MODULE_OPTS=-javaagent:agent.jar"
+
+rem # Uncomment the following line to enable debug traces for the Management CLI script file
+rem set "INST_MGR_SCRIPT_DEBUG=true"
+
+rem # Uncomment the following line to configure the grace period (in seconds) before applying a candidate server
+rem set "INST_MGR_SCRIPT_WINDOWS_COUNTDOWN=10"

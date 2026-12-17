@@ -21,7 +21,7 @@
     <dependencySet>
       <outputDirectory>server</outputDirectory>
       <includes>
-        <include>org.wildfly:wildfly-dist:tar.gz:${version.wildfly}</include>
+        <include>org.wildfly:wildfly-dist:zip:${version.wildfly}</include>
       </includes>
       <unpack>true</unpack>      
       <unpackOptions>
@@ -54,11 +54,15 @@
         <include>org.apache.groovy:groovy-dateutil:jar:*</include>
         <include>org.apache.groovy:groovy-datetime:jar:*</include>
         <include>org.graalvm.js:*</include>
-        <include>org.graalvm.regex:regex:jar:*</include>
-        <include>org.graalvm.truffle:truffle-api:jar:*</include>
-        <include>org.graalvm.sdk:graal-sdk:jar:*</include>
-        <include>com.ibm.icu:icu4j:jar:*</include>
+        <include>org.graalvm.regex:*</include>
+        <include>org.graalvm.truffle:*</include>
+        <include>org.graalvm.polyglot:*</include>
+        <include>org.graalvm.sdk:*</include>
+        <include>org.graalvm.shadowed:*</include>
       </includes>
+      <excludes>
+        <exclude>*:*:pom</exclude>
+      </excludes>
     </dependencySet>
   </dependencySets>
   <fileSets>

@@ -1,6 +1,7 @@
 <module xmlns="urn:jboss:module:1.0" name="com.ibm.icu.icu4j">
   <resources>
-    <resource-root path="icu4j-@version.icu.icu4j@.jar" />
+    <resource-root path="icu4j-@version.graal.js@.jar" />
+    <resource-root path="xz-@version.graal.js@.jar" />
   </resources>
 
   <dependencies>

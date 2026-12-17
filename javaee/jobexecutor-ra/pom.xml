@@ -15,11 +15,6 @@
     <version>7.24.0-SNAPSHOT</version>
   </parent>
 
-  <properties>
-    <!-- TODO: move to parent -->
-    <version.org.jboss.ironjacamar>1.0.10.Final</version.org.jboss.ironjacamar>
-  </properties>
-
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -28,6 +23,13 @@
         <version>${project.version}</version>
         <scope>import</scope>
         <type>pom</type>
+      </dependency>
+      <dependency>
+        <groupId>jakarta.platform</groupId>
+        <artifactId>jakarta.jakartaee-bom</artifactId>
+        <version>${version.jakarta-ee-spec}</version>
+        <type>pom</type>
+        <scope>import</scope>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -40,10 +42,15 @@
       <scope>provided</scope>
     </dependency>
 
+    <!-- Jakarta EE APIs -->
     <dependency>
-      <groupId>org.jboss.ironjacamar</groupId>
-      <artifactId>ironjacamar-spec-api</artifactId>
-      <version>${version.org.jboss.ironjacamar}</version>
+      <groupId>jakarta.resource</groupId>
+      <artifactId>jakarta.resource-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.transaction</groupId>
+      <artifactId>jakarta.transaction-api</artifactId>
       <scope>provided</scope>
     </dependency>
 
