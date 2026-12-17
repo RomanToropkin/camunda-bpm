@@ -17,14 +17,17 @@
 package org.camunda.bpm.spring.boot.starter.rest;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 import java.io.ByteArrayInputStream;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jayway.jsonpath.JsonPath;
+import my.own.custom.spring.boot.project.SampleCamundaRestApplication;
 import org.camunda.bpm.engine.RuntimeService;
-import org.camunda.bpm.engine.rest.dto.runtime.ProcessInstanceDto;
 import org.camunda.bpm.engine.runtime.ProcessInstance;
 import org.camunda.bpm.engine.runtime.VariableInstance;
 import org.camunda.bpm.spring.boot.starter.property.CamundaBpmProperties;
@@ -32,7 +35,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -42,16 +45,16 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.util.LinkedMultiValueMap;
-import org.springframework.util.MultiValueMap;
-
-import my.own.custom.spring.boot.project.SampleCamundaRestApplication;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.json.JsonMapper;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = SampleCamundaRestApplication.class, webEnvironment = RANDOM_PORT)
 public class SampleCamundaRestApplicationIT {
 
-  @Autowired
-  private TestRestTemplate testRestTemplate;
+  @LocalServerPort
+  private int port;
 
   @Autowired
   private RuntimeService runtimeService;
@@ -59,22 +62,66 @@ public class SampleCamundaRestApplicationIT {
   @Autowired
   private CamundaBpmProperties camundaBpmProperties;
 
+  @Autowired
+  private ObjectMapper jackson2ObjectMapper;
+
+  @Autowired
+  private JsonMapper jackson3JsonMapper;
+
+  private RestClient restClient() {
+    return RestClient.create("http://localhost:" + port);
+  }
+
   @Test
-  public void restApiIsAvailable() throws Exception {
-    ResponseEntity<String> entity = testRestTemplate.getForEntity("/engine-rest/engine/", String.class);
+  public void restApiIsAvailable() {
+    ResponseEntity<String> entity = restClient().get().uri("/engine-rest/engine/").retrieve().toEntity(String.class);
     assertEquals(HttpStatus.OK, entity.getStatusCode());
     assertEquals("[{\"name\":\"testEngine\"}]", entity.getBody());
   }
 
   @Test
-  public void startProcessInstanceByCustomResource() throws Exception {
-    ResponseEntity<ProcessInstanceDto> entity = testRestTemplate.postForEntity("/engine-rest/process/start", HttpEntity.EMPTY, ProcessInstanceDto.class);
+  public void startProcessInstanceByCustomResource() {
+    ResponseEntity<String> entity = restClient().post().uri("/engine-rest/process/start").retrieve().toEntity(String.class);
     assertEquals(HttpStatus.OK, entity.getStatusCode());
     assertNotNull(entity.getBody());
 
+    String id = JsonPath.read(entity.getBody(), "$.id");
+    String definitionId = JsonPath.read(entity.getBody(), "$.definitionId");
+    String definitionKey = JsonPath.read(entity.getBody(), "$.definitionKey");
+    assertNotNull(id);
+    assertNotNull(definitionId);
+    assertEquals("TestProcess", definitionKey);
+    assertFalse((Boolean) JsonPath.read(entity.getBody(), "$.ended"));
+    assertFalse((Boolean) JsonPath.read(entity.getBody(), "$.suspended"));
+
     // find the process instance
-    final ProcessInstance processInstance = runtimeService.createProcessInstanceQuery().processInstanceId(entity.getBody().getId()).singleResult();
-    assertEquals(processInstance.getProcessInstanceId(), entity.getBody().getId());
+    final ProcessInstance processInstance = runtimeService.createProcessInstanceQuery().processInstanceId(id).singleResult();
+    assertEquals(processInstance.getProcessInstanceId(), id);
+  }
+
+  @Test
+  public void processDefinitionJsonContract() {
+    String body = restClient().get()
+      .uri("/engine-rest/engine/{enginename}/process-definition/key/TestProcess/", camundaBpmProperties.getProcessEngineName())
+      .retrieve()
+      .body(String.class);
+
+    assertNotNull(JsonPath.read(body, "$.id"));
+    assertEquals("TestProcess", JsonPath.read(body, "$.key"));
+    assertEquals("TestProcess", JsonPath.read(body, "$.name"));
+    assertEquals(Integer.valueOf(1), JsonPath.read(body, "$.version"));
+    assertTrue(((String) JsonPath.read(body, "$.resource")).endsWith("test.bpmn"));
+    assertNotNull(JsonPath.read(body, "$.deploymentId"));
+    assertEquals(Integer.valueOf(5), JsonPath.read(body, "$.historyTimeToLive"));
+    assertEquals(Boolean.FALSE, JsonPath.read(body, "$.suspended"));
+  }
+
+  @Test
+  public void bootJackson3AndCamundaJackson2Coexist() {
+    assertNotNull(jackson2ObjectMapper);
+    assertNotNull(jackson3JsonMapper);
+    assertEquals(2, jackson2ObjectMapper.version().getMajorVersion());
+    assertEquals(3, jackson3JsonMapper.version().getMajorVersion());
   }
 
   @Test
@@ -89,7 +136,8 @@ public class SampleCamundaRestApplicationIT {
     headers.setContentDispositionFormData("data", "test.bpmn");
 
     HttpEntity<LinkedMultiValueMap<String, Object>> requestEntity = new HttpEntity<>(map, headers);
-    ResponseEntity<String> exchange = testRestTemplate.exchange("/engine-rest/engine/{enginename}/process-instance/{id}/variables/{variableName}/data",
+    ResponseEntity<String> exchange = new RestTemplate().exchange(
+        "http://localhost:" + port + "/engine-rest/engine/{enginename}/process-instance/{id}/variables/{variableName}/data",
         HttpMethod.POST, requestEntity, String.class, camundaBpmProperties.getProcessEngineName(), processInstance.getId(), variableName);
 
     assertEquals(HttpStatus.NO_CONTENT, exchange.getStatusCode());
@@ -111,11 +159,12 @@ public class SampleCamundaRestApplicationIT {
       + "      \"lockDuration\": 10000"
       + "      }]"
       + "}";
-    HttpHeaders headers = new HttpHeaders();
-    headers.setContentType(MediaType.APPLICATION_JSON);
-    HttpEntity<String> requestEntity = new HttpEntity<String>(requestJson, headers);
-    ResponseEntity<String> entity = testRestTemplate.postForEntity("/engine-rest/engine/{enginename}/external-task/fetchAndLock", requestEntity, String.class,
-      camundaBpmProperties.getProcessEngineName());
+    ResponseEntity<String> entity = restClient().post()
+      .uri("/engine-rest/engine/{enginename}/external-task/fetchAndLock", camundaBpmProperties.getProcessEngineName())
+      .contentType(MediaType.APPLICATION_JSON)
+      .body(requestJson)
+      .retrieve()
+      .toEntity(String.class);
     assertEquals(HttpStatus.OK, entity.getStatusCode());
     assertEquals("[]", entity.getBody());
   }
