@@ -18,10 +18,10 @@ package org.camunda.bpm.engine.spring.application;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.servlet.ServletContext;
+import jakarta.servlet.ServletContext;
 import org.camunda.bpm.application.AbstractProcessApplication;
 import org.camunda.bpm.application.ProcessApplicationElResolver;
-import org.camunda.bpm.application.impl.EjbProcessApplication;
+import org.camunda.bpm.application.impl.JakartaEjbProcessApplication;
 import org.camunda.bpm.engine.spring.ApplicationContextElResolver;
 import org.camunda.bpm.impl.juel.jakarta.el.ELResolver;
 import org.springframework.util.ClassUtils;
@@ -35,7 +35,7 @@ import org.springframework.web.context.support.WebApplicationContextUtils;
  *  <ul>
  *    <li>Bootstrapping through {@link SpringProcessApplication}. In this case the spring application context
  *        is retrieved from the {@link SpringProcessApplication} class.</li>
- *    <li>Bootstrapping through {@link org.camunda.bpm.application.impl.ServletProcessApplication}. In this case we have access to the {@link ServletContext}
+ *    <li>Bootstrapping through {@link org.camunda.bpm.application.impl.JakartaServletProcessApplication}. In this case we have access to the {@link ServletContext}
  *        which allows accessing the web application's application context through the WebApplicationContextUtils class.</li>
  *    </li>
  *  </ul>
@@ -62,9 +62,9 @@ public class SpringProcessApplicationElResolver implements ProcessApplicationElR
       SpringProcessApplication springProcessApplication = (SpringProcessApplication) processApplication;
       return new ApplicationContextElResolver(springProcessApplication.getApplicationContext());
 
-    } else if (processApplication instanceof org.camunda.bpm.application.impl.ServletProcessApplication) {
+    } else if (processApplication instanceof org.camunda.bpm.application.impl.JakartaServletProcessApplication) {
       // Using fully-qualified class name instead of import statement to allow for automatic transformation
-      org.camunda.bpm.application.impl.ServletProcessApplication servletProcessApplication = (org.camunda.bpm.application.impl.ServletProcessApplication) processApplication;
+      org.camunda.bpm.application.impl.JakartaServletProcessApplication servletProcessApplication = (org.camunda.bpm.application.impl.JakartaServletProcessApplication) processApplication;
 
       if(!ClassUtils.isPresent("org.springframework.web.context.support.WebApplicationContextUtils", processApplication.getProcessApplicationClassloader())) {
         LOGGER.log(Level.FINE, "WebApplicationContextUtils must be present for SpringProcessApplicationElResolver to work");
