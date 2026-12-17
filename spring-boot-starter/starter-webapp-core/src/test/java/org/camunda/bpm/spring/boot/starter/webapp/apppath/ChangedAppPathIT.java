@@ -21,15 +21,15 @@ import org.camunda.bpm.spring.boot.starter.webapp.filter.util.HttpClientRule;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.web.client.RestTemplate;
 
+import java.net.URI;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -54,8 +54,11 @@ public class ChangedAppPathIT {
   @LocalServerPort
   public int port;
 
-  @Autowired
-  protected TestRestTemplate restClient;
+  private ResponseEntity<String> getForEntity(String path) {
+    RestTemplate restTemplate = new RestTemplate();
+    restTemplate.setErrorHandler(response -> false);
+    return restTemplate.getForEntity("http://localhost:" + port + path, String.class);
+  }
 
   @Test
   public void shouldCheckPresenceOfCsrfPreventionFilter() {
@@ -84,8 +87,9 @@ public class ChangedAppPathIT {
     httpClientRule.performRequest("http://localhost:" + port + "/");
 
     // then
-    assertThat(httpClientRule.getHeader("Location")).isEqualTo("http://localhost:" + port +
-        MY_APP_PATH + "/app/");
+    String location = httpClientRule.getHeader("Location");
+    assertThat(URI.create("http://localhost:" + port + "/").resolve(location).toString())
+        .isEqualTo("http://localhost:" + port + MY_APP_PATH + "/app/");
   }
 
   @Test
@@ -93,8 +97,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/app/tasklist/default", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/app/tasklist/default");
 
     // then
     List<String> contentSecurityPolicyHeaders = response.getHeaders()
@@ -109,8 +112,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/app/admin/styles/styles.css", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/app/admin/styles/styles.css");
 
     // then
     List<String> cacheControlHeaders = response.getHeaders()
@@ -124,8 +126,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/api/engine/engine/", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/api/engine/engine/");
 
     // then
     assertThat(response.getBody()).isEqualTo("[{\"name\":\"default\"}]");
@@ -136,8 +137,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/api/engine/engine/default/group/count", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/api/engine/engine/default/group/count");
 
     // then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.UNAUTHORIZED);
@@ -148,8 +148,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/lib/deps.js", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/lib/deps.js");
 
     // then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -160,8 +159,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/app/admin/styles/user-styles.css", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/app/admin/styles/user-styles.css");
 
     // then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -172,8 +170,7 @@ public class ChangedAppPathIT {
     // given
 
     // when
-    ResponseEntity<String> response = restClient.getForEntity(MY_APP_PATH +
-        "/api/admin/plugin/adminPlugins/static/app/plugin.css", String.class);
+    ResponseEntity<String> response = getForEntity(MY_APP_PATH + "/api/admin/plugin/adminPlugins/static/app/plugin.css");
 
     // then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
