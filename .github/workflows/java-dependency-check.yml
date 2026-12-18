@@ -6,8 +6,12 @@ on:
 
 jobs:
   call-reusable-flow:
-    uses: camunda/automation-platform-github-actions/.github/workflows/java-dependency-check.yml@main
+    uses: camunda/automation-platform-github-actions/.github/workflows/java-dependency-check.yml@a0be91eeae1e31065c8d8fe84195c469c7e4a488
     if: ${{ github.event.label.name == 'bot:java-dependency-check' }}
     with:
-      ref: main
-    secrets: inherit
+      ref: a0be91eeae1e31065c8d8fe84195c469c7e4a488
+    secrets:
+      VAULT_ADDR: ${{ secrets.VAULT_ADDR }}
+      VAULT_JWT_ROLE: ${{ secrets.VAULT_JWT_ROLE }}
+      VAULT_JWT_PATH: ${{ secrets.VAULT_JWT_PATH }}
+      VAULT_JWT_AUDIENCE: ${{ secrets.VAULT_JWT_AUDIENCE }}

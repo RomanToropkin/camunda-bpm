@@ -183,6 +183,8 @@ public class ProcessImpl extends CallableElementImpl implements Process {
 
   @Override
   public ProcessBuilder builder() {
+    // False positive: this is the BPMN model ProcessBuilder, not java.lang.ProcessBuilder.
+    // nosemgrep: java.lang.security.audit.command-injection-process-builder.command-injection-process-builder
     return new ProcessBuilder((BpmnModelInstance) modelInstance, this);
   }
 

@@ -1960,29 +1960,29 @@ Copyright 2011 LMAX Ltd.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.27
-https://github.com/apache/tomcat/tree/11.0.27
+org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.29
+https://github.com/apache/tomcat/tree/11.0.29
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.27
-https://github.com/apache/tomcat/tree/11.0.27
+org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.29
+https://github.com/apache/tomcat/tree/11.0.29
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.27
-https://github.com/apache/tomcat/tree/11.0.27
+org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.29
+https://github.com/apache/tomcat/tree/11.0.29
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat:tomcat:tar.gz:11.0.27
-https://github.com/apache/tomcat/tree/11.0.27
+org.apache.tomcat:tomcat:tar.gz:11.0.29
+https://github.com/apache/tomcat/tree/11.0.29
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
@@ -1999,7 +1999,7 @@ Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved.
 Licensed under BSD-3-Clause
 
 ===========================================================================================
-org.freemarker:freemarker:jar:2.3.31
+org.freemarker:freemarker:jar:2.3.35
 https://freemarker.apache.org/
 Copyright:  Licensed to the Apache Software Foundation (ASF) under one or more
 contributor license agreements.

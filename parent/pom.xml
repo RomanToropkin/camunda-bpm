@@ -71,12 +71,12 @@
     <version.wildfly>42.0.1.Final</version.wildfly>
     <version.wildfly.core>29.0.0.Final</version.wildfly.core>
 
-    <version.tomcat>11.0.27</version.tomcat>
+    <version.tomcat>11.0.29</version.tomcat>
 
     <version.arquillian>1.10.2.Final</version.arquillian>
     <version.shrinkwrap.resolvers>2.2.2</version.shrinkwrap.resolvers>
     <version.selenium>4.51.0</version.selenium>
-    <version.freemarker>2.3.31</version.freemarker>
+    <version.freemarker>2.3.35</version.freemarker>
 
     <version.jakarta-ee-spec>11.0.0</version.jakarta-ee-spec>
 

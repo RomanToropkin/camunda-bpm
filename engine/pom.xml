@@ -280,7 +280,7 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>28.2-jre</version>
+      <version>33.7.2-jre</version>
       <scope>test</scope>
     </dependency>
 
@@ -292,7 +292,7 @@
 
     <dependency>
       <groupId>org.python</groupId>
-      <artifactId>jython</artifactId>
+      <artifactId>jython-standalone</artifactId>
       <scope>test</scope>
     </dependency>
 
