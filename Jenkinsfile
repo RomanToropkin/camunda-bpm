@@ -12,8 +12,8 @@ pipeline {
   }
   environment {
     LOGGER_LOG_LEVEL = 'DEBUG'
-    MAVEN_VERSION = 'maven-3.8-latest'
-    DEF_JDK_VERSION = 'jdk-17-latest'
+    MAVEN_VERSION = 'maven-3.10-latest'
+    DEF_JDK_VERSION = 'jdk-25-latest'
   }
   options {
     buildDiscarder(logRotator(numToKeepStr: '5'))
@@ -38,7 +38,7 @@ pipeline {
         cambpmConditionalRetry([
           podSpec: [
             cpu: 32,
-            images: ['maven:3.9.7-eclipse-temurin-17']
+            images: ['maven:3.10.2-eclipse-temurin-25']
             ],
           suppressErrors: false,
           runSteps: {
@@ -59,9 +59,8 @@ pipeline {
               cambpmRunMaven('.',
                   'clean source:jar deploy source:test-jar com.mycila:license-maven-plugin:check -Pdistro,distro-ce,distro-wildfly,distro-webjar,h2-in-memory -DaltStagingDirectory=${WORKSPACE}/staging -DskipRemoteStaging=true '+ skipTests,
                   withCatch: false,
-                  // we use JDK 17 to build the artifacts, as it is required for supporting Spring Boot 3
-                  // the compiler source and target is set to JDK 11 in the release parents
-                  jdkVersion: 'jdk-17-latest',
+                  // Artifacts are built on JDK 25 / Maven 3.10.2 for the Java 25 and Spring Boot 4.2 baseline
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
             }
 
@@ -168,7 +167,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMavenByStageType('db-unit', 'h2', jdkVersion: 'jdk-17-latest')
+                cambpmRunMavenByStageType('db-unit', 'h2', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -187,7 +186,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('engine/', 'verify -Pcfghistoryaudit', runtimeStash: true, jdkVersion: 'jdk-17-latest')
+                cambpmRunMaven('engine/', 'verify -Pcfghistoryaudit', runtimeStash: true, jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -205,7 +204,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('engine/', 'verify -Pcfghistoryactivity', runtimeStash: true, jdkVersion: 'jdk-17-latest')
+                cambpmRunMaven('engine/', 'verify -Pcfghistoryactivity', runtimeStash: true, jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -223,7 +222,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('quarkus-extension/', 'clean install -Pquarkus-tests', jdkVersion: 'jdk-17-latest')
+                cambpmRunMaven('quarkus-extension/', 'clean install', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -231,33 +230,7 @@ pipeline {
             ])
           }
         }
-      //stage('engine-IT-tomcat-9-postgresql-170') {
-      //  when {
-      //    expression {
-      //      cambpmWithLabels('all', 'all-as', 'tomcat')
-      //    }
-      //  }
-      //  steps {
-      //    cambpmConditionalRetry([
-      //      podSpec: [
-      //        cpu: 4,
-      //        images: ['maven:3.9.7-eclipse-temurin-11', 'postgres:17.0']
-      //      ],
-      //      runSteps: {
-      //        cambpmRunMaven('qa/',
-      //          'clean install -Ptomcat9,postgresql,engine-integration',
-      //          runtimeStash: true,
-      //          archiveStash: true,
-      //          jdkVersion: 'jdk-11-latest',
-      //          withPodSpec: true)
-      //      },
-      //      postFailure: {
-      //        cambpmPublishTestResult()
-      //      }
-      //    ])
-      //  }
-      //}
-        stage('engine-IT-tomcat-10-postgresql-170') {
+        stage('engine-IT-tomcat-11-postgresql-170') {
           when {
             expression {
               cambpmWithLabels('all', 'all-as', 'tomcat')
@@ -267,13 +240,13 @@ pipeline {
             cambpmConditionalRetry([
               podSpec: [
                 cpu: 4,
-                images: ['maven:3.9.7-eclipse-temurin-17', 'postgres:17.0']
+                images: ['maven:3.10.2-eclipse-temurin-25', 'postgres:17.0']
               ],
               runSteps: {
                 cambpmRunMaven('qa/', 'clean install -Ptomcat,postgresql,engine-integration-jakarta',
                   runtimeStash: true,
                   archiveStash: true,
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
               },
               postFailure: {
@@ -293,15 +266,14 @@ pipeline {
             cambpmConditionalRetry([
               podSpec: [
                 cpu: 4,
-                images: ['maven:3.9.7-eclipse-temurin-17', 'postgres:17.0']
+                images: ['maven:3.10.2-eclipse-temurin-25', 'postgres:17.0']
               ],
               runSteps: {
                 cambpmRunMaven('qa/', 
                   'clean install -Pwildfly,postgresql,engine-integration-jakarta', 
                   runtimeStash: true, 
                   archiveStash: true,
-                  // we need to use JDK 17 for Spring 6
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
               },
               postFailure: {
@@ -322,15 +294,14 @@ pipeline {
             cambpmConditionalRetry([
               podSpec: [
                 cpu: 4,
-                images: ['maven:3.9.7-eclipse-temurin-17', 'postgres:17.0']
+                images: ['maven:3.10.2-eclipse-temurin-25', 'postgres:17.0']
               ],
               runSteps: {
                 cambpmRunMaven('qa/', 
                   'clean install -Pwildfly,postgresql,postgresql-xa,engine-integration-jakarta', 
                   runtimeStash: true, 
                   archiveStash: true,
-                  // we need to use JDK 17 for Spring 6
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
               },
               postFailure: {
@@ -340,30 +311,7 @@ pipeline {
             ])
           }
         }
-       // stage('webapp-IT-tomcat-9-h2') {
-       //   when {
-       //     expression {
-       //       cambpmWithLabels('all', 'webapp-integration', 'h2')
-       //     }
-       //   }
-       //   steps {
-       //     cambpmConditionalRetry([
-       //       agentLabel: 'chrome_112',
-       //       runSteps: {
-       //         cambpmRunMaven('qa/',
-       //         'clean install -Ptomcat9,h2,webapps-integration',
-       //         runtimeStash: true,
-       //         archiveStash: true,
-       //         jdkVersion: 'jdk-17-latest')
-       //       },
-       //       postFailure: {
-       //         cambpmPublishTestResult()
-       //         cambpmArchiveArtifacts('qa/integration-tests-webapps/shared-engine/target/selenium-screenshots/*')
-       //       }
-       //     ])
-       //   }
-       // }
-        stage('webapp-IT-tomcat-10-h2') {
+        stage('webapp-IT-tomcat-11-h2') {
           when {
             expression {
               cambpmWithLabels('all', 'webapp-integration', 'h2', 'tomcat')
@@ -377,7 +325,7 @@ pipeline {
                   'clean install -Ptomcat,h2,webapps-integration',
                   runtimeStash: true,
                   archiveStash: true,
-                  jdkVersion: 'jdk-17-latest')
+                  jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -401,7 +349,7 @@ pipeline {
                   "clean install -Pwildfly,h2,webapps-integration",
                   runtimeStash: true,
                   archiveStash: true,
-                  jdkVersion: 'jdk-17-latest')
+                  jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -421,7 +369,7 @@ pipeline {
               agentLabel: 'chrome_112',
               runSteps: {
                 cambpmRunMaven('distro/run/', 'clean install -Pintegration-test-camunda-run', runtimeStash: true, archiveStash: true, qaStash: true,
-                    jdkVersion: 'jdk-17-latest')
+                    jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -441,7 +389,7 @@ pipeline {
               agentLabel: 'chrome_112',
               runSteps: {
                 cambpmRunMaven('spring-boot-starter/', 'clean install -Pintegration-test-spring-boot-starter', runtimeStash: true, archiveStash: true, qaStash: true,
-                    jdkVersion: 'jdk-17-latest')
+                    jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -487,7 +435,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('engine/', 'clean verify -Pcheck-api-compatibility', runtimeStash: true, jdkVersion: 'jdk-17-latest')
+                cambpmRunMaven('engine/', 'clean verify -Pcheck-api-compatibility', runtimeStash: true, jdkVersion: 'jdk-25-latest')
               }
             ])
           }
@@ -502,7 +450,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('engine/', 'clean test -Pdb-table-prefix', runtimeStash: true, jdkVersion: 'jdk-17-latest')
+                cambpmRunMaven('engine/', 'clean test -Pdb-table-prefix', runtimeStash: true, jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -520,7 +468,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMaven('webapps/assembly', 'clean test -Pdb-table-prefix -Dskip.frontend.build=true', runtimeStash: true)
+                cambpmRunMaven('webapps/assembly-jakarta', 'clean test -Pdb-table-prefix -Dskip.frontend.build=true', runtimeStash: true)
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -542,8 +490,47 @@ pipeline {
                   'clean install -Pwildfly-domain,h2,engine-integration-jakarta',
                   runtimeStash: true,
                   archiveStash: true,
-                  // we need to use JDK 17 for Spring 6
-                  jdkVersion: 'jdk-17-latest')
+                  jdkVersion: 'jdk-25-latest')
+              },
+              postFailure: {
+                cambpmPublishTestResult()
+              }
+            ])
+          }
+        }
+        stage('boot-4-smoke') {
+          when {
+            expression {
+              cambpmWithLabels('all', 'spring-boot', 'tomcat', 'all-as')
+            }
+          }
+          steps {
+            cambpmConditionalRetry([
+              agentLabel: 'h2',
+              runSteps: {
+                cambpmRunMaven('spring-boot-starter/starter-qa/integration-test-simple/', 'clean verify',
+                  runtimeStash: true,
+                  archiveStash: true,
+                  qaStash: true,
+                  jdkVersion: 'jdk-25-latest')
+              },
+              postFailure: {
+                cambpmPublishTestResult()
+              }
+            ])
+          }
+        }
+        stage('license-header-check') {
+          when {
+            expression {
+              cambpmWithLabels('all', 'default-build')
+            }
+          }
+          steps {
+            cambpmConditionalRetry([
+              agentLabel: 'h2',
+              runSteps: {
+                cambpmRunMaven('.', 'validate -Plicense-header-check', runtimeStash: true, jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -565,8 +552,7 @@ pipeline {
                   'clean install -Pwildfly,wildfly-servlet,h2,engine-integration-jakarta',
                   runtimeStash: true,
                   archiveStash: true,
-                  // we need to use JDK 17 for Spring 6
-                  jdkVersion: 'jdk-17-latest')
+                  jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()

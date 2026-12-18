@@ -12,8 +12,8 @@ pipeline {
   }
   environment {
     LOGGER_LOG_LEVEL = 'DEBUG'
-    MAVEN_VERSION = 'maven-3.8-latest'
-    DEF_JDK_VERSION = 'jdk-11-latest'
+    MAVEN_VERSION = 'maven-3.10-latest'
+    DEF_JDK_VERSION = 'jdk-25-latest'
   }
   parameters {
     booleanParam name: 'TRIGGERED_BY_UPSTREAM', defaultValue: false, description: 'Is the current build triggered in the scope of an upstream pipeline (pull request or default branch)'
@@ -78,8 +78,8 @@ pipeline {
               runSteps   : {
                 cambpmRunMaven('.',
                   "package javadoc:javadoc javadoc:aggregate -Pdistro,distro-wildfly,distro-webjar,javadocs -pl " +
-                  "'!distro/wildfly/modules,!distro/wildfly26/modules,!engine-rest/engine-rest-openapi' -DskipTests=true -Dskip.frontend.build=true",
-                  jdkVersion: 'jdk-17-latest')
+                  "'!distro/wildfly/modules,!engine-rest/engine-rest-openapi' -DskipTests=true -Dskip.frontend.build=true",
+                  jdkVersion: 'jdk-25-latest')
                 def projectVersion = env.JOB_NAME.split('/')[0] + "-SNAPSHOT"
                 cambpmPublishDocs("\"target/site/apidocs/\"", projectVersion, "javadoc")
               }
@@ -97,10 +97,10 @@ pipeline {
                 images: ['alpine:3.20']
               ],
               runSteps   : {
-                sh "apk -U add openjdk17-jdk maven rsync openssh libstdc++ libgcc bash"
+                sh "apk -U add openjdk25-jdk maven rsync openssh libstdc++ libgcc bash"
                 cambpmRunMaven('./engine-rest',
                   "package -Dmaven.test.skip -pl '!engine-rest,!assembly'",
-                  jdkVersion: 'jdk-11-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
                 def projectVersion = env.JOB_NAME.split('/')[0] + "-SNAPSHOT"
                 cambpmPublishDocs("\"engine-rest/docs/target/index.html\"", projectVersion, "rest")
@@ -157,12 +157,12 @@ pipeline {
             cambpmConditionalRetry([
               podSpec: [
                 cpu: 32,
-                images: ['maven:3.9.7-eclipse-temurin-17']
+                images: ['maven:3.10.2-eclipse-temurin-25']
               ],
               runSteps: {
                 cambpmRunMaven('.',
                   "deploy source:jar source:test-jar javadoc:javadoc -Dskip-zip-frontend-sources=true -DaltStagingDirectory=${WORKSPACE}/staging -DskipRemoteStaging=true -B",
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
                 script {
                   str = 's@:camunda-nexus:.*\\\$@:central:https://central.sonatype.com/repository/maven-snapshots/@g'
@@ -171,7 +171,7 @@ pipeline {
 
                 cambpmRunMaven('.',
                   "org.sonatype.plugins:nexus-staging-maven-plugin:deploy-staged -DaltStagingDirectory=${WORKSPACE}/staging -DskipStaging=true -B",
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   withPodSpec: true)
               },
               postFailure: {
@@ -191,12 +191,12 @@ pipeline {
             cambpmConditionalRetry([
               podSpec: [
                 cpu: 32,
-                images: ['maven:3.9.7-eclipse-temurin-17']
+                images: ['maven:3.10.2-eclipse-temurin-25']
               ],
               runSteps: {
                 cambpmRunMaven('.',
                   "install source:jar -Pdistro,distro-ce,distro-wildfly,distro-webjar -B",
-                  jdkVersion: 'jdk-17-latest',
+                  jdkVersion: 'jdk-25-latest',
                   settingsXml: 'public-repo',
                   withPodSpec: true)
               },
@@ -238,7 +238,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMavenByStageType('instance-migration', 'h2', jdkVersion: 'jdk-11-latest')
+                cambpmRunMavenByStageType('instance-migration', 'h2', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -257,7 +257,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMavenByStageType('old-engine', 'h2', jdkVersion: 'jdk-11-latest')
+                cambpmRunMavenByStageType('old-engine', 'h2', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -276,7 +276,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMavenByStageType('rolling-update', 'h2', jdkVersion: 'jdk-11-latest')
+                cambpmRunMavenByStageType('rolling-update', 'h2', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
@@ -295,7 +295,7 @@ pipeline {
             cambpmConditionalRetry([
               agentLabel: 'h2',
               runSteps: {
-                cambpmRunMavenByStageType('large-data-tests', 'h2', jdkVersion: 'jdk-17-latest')
+                cambpmRunMavenByStageType('large-data-tests', 'h2', jdkVersion: 'jdk-25-latest')
               },
               postFailure: {
                 cambpmPublishTestResult()
