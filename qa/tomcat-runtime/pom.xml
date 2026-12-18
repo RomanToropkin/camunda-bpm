@@ -149,7 +149,20 @@
         <dependency>
           <groupId>org.jboss.weld.servlet</groupId>
           <artifactId>weld-servlet-shaded</artifactId>
-          <version>5.1.2.Final</version>
+          <version>6.0.5.Final</version>
+          <scope>runtime</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+
+    <profile>
+      <!-- Makes Testcontainers JDBC URLs resolvable inside the Tomcat runtime. -->
+      <id>testcontainers</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.camunda.bpm</groupId>
+          <artifactId>camunda-test-utils-testcontainers</artifactId>
+          <version>${project.version}</version>
           <scope>runtime</scope>
         </dependency>
       </dependencies>

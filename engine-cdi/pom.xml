@@ -18,7 +18,6 @@
   <name>Camunda Platform - engine - CDI - Root</name>
 
   <modules>
-    <module>core</module>
     <module>jakarta</module>
   </modules>
 

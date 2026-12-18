@@ -16,7 +16,7 @@
  */
 package org.camunda.bpm.application.impl;
 
-import javax.ejb.SessionContext;
+import jakarta.ejb.SessionContext;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import org.camunda.bpm.application.ProcessApplicationInterface;
@@ -117,8 +117,12 @@ public class EjbProcessApplication extends AbstractEjbProcessApplication {
   @Override
   protected void ensureEjbProcessApplicationReferenceInitialized() {
     if (ejbProcessApplicationReference == null) {
-      ejbProcessApplicationReference = new EjbProcessApplicationReference(selfReference, getName());
+      ejbProcessApplicationReference = createEjbProcessApplicationReference(selfReference, getName());
     }
+  }
+
+  protected EjbProcessApplicationReference createEjbProcessApplicationReference(ProcessApplicationInterface selfReference, String name) {
+    return new EjbProcessApplicationReference(selfReference, name);
   }
 
   @Override

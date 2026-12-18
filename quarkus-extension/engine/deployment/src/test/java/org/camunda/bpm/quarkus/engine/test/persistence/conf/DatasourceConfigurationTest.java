@@ -16,7 +16,7 @@
  */
 package org.camunda.bpm.quarkus.engine.test.persistence.conf;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import org.camunda.bpm.engine.ProcessEngine;
 import org.camunda.bpm.engine.ProcessEngineConfiguration;
 import org.camunda.bpm.quarkus.engine.test.helper.ProcessEngineAwareExtension;
@@ -34,7 +34,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class DatasourceConfigurationTest {
 
   @RegisterExtension
-  static QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  static QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .withConfigurationResource("org/camunda/bpm/quarkus/engine/test/persistence/conf/override-default-datasource-application.properties")
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class));
 

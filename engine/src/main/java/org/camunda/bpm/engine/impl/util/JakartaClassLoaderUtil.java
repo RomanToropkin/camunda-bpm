@@ -17,21 +17,14 @@
 package org.camunda.bpm.engine.impl.util;
 
 import jakarta.servlet.ServletContextEvent;
-import java.security.AccessController;
-import java.security.PrivilegedAction;
 
+/**
+ * @deprecated use {@link ClassLoaderUtil} directly; it is Jakarta-only.
+ */
+@Deprecated
 public class JakartaClassLoaderUtil extends ClassLoaderUtil {
 
   public static ClassLoader getServletContextClassloader(final ServletContextEvent sce) {
-    if(System.getSecurityManager() != null) {
-      return AccessController.doPrivileged(new PrivilegedAction<ClassLoader>() {
-        @Override
-        public ClassLoader run() {
-          return sce.getServletContext().getClassLoader();
-        }
-      });
-    } else {
-      return sce.getServletContext().getClassLoader();
-    }
+    return ClassLoaderUtil.getServletContextClassloader(sce);
   }
 }

@@ -24,6 +24,7 @@
     <version.jersey-json>1.15</version.jersey-json>
     <version.jersey-apache-client>1.15</version.jersey-apache-client>
     <version.httpcomponents>5.3.1</version.httpcomponents>
+    <version.rest-assured>5.5.7</version.rest-assured>
     <version.junit>4.13.1</version.junit>
     <version.chromedriver>112.0.5615.49</version.chromedriver>
   </properties>
@@ -37,6 +38,12 @@
         <version>${version.httpcomponents}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured</artifactId>
+        <version>${version.rest-assured}</version>
       </dependency>
 
       <dependency>

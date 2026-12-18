@@ -19,16 +19,9 @@
   <name>Camunda Platform - Webapp - Assembly Jakarta</name>
 
   <properties>
-    <jakarta.webapp>${project.build.directory}/generated-resources/jakarta-webapp</jakarta.webapp>
-    <jakarta.runtime>${project.build.directory}/generated-resources/jakarta-runtime</jakarta.runtime>
-
-    <version.resteasy>6.2.8.Final</version.resteasy>
-    <version.jetty>11.0.14</version.jetty>
-    <version.jersey2>3.1.1</version.jersey2>
-
-    <web.resources.override>${jakarta.runtime}/default/webapp</web.resources.override>
-    <java.resources.override>${jakarta.runtime}/default/resources</java.resources.override>
-    <properties.override>${jakarta.runtime}/default/config.properties</properties.override>
+    <web.resources.override>src/main/runtime/default/webapp</web.resources.override>
+    <java.resources.override>src/main/runtime/default/resources</java.resources.override>
+    <properties.override>src/main/runtime/default/config.properties</properties.override>
 
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please
@@ -130,6 +123,23 @@
   <build>
     <finalName>camunda-webapp-jakarta</finalName>
 
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${java.resources.override}</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+
+    <testResources>
+      <testResource>
+        <directory>src/test/resources</directory>
+        <filtering>true</filtering>
+      </testResource>
+    </testResources>
+
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -151,257 +161,11 @@
               </resources>
             </configuration>
           </execution>
-          <execution>
-            <id>copy-sources</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-sources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/main/java</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-runtime</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${jakarta.runtime}</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/main/runtime</directory>
-                  <filtering>true</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-webapp</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${jakarta.webapp}</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/main/webapp</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-resources</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-resources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/main/resources</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-test-sources</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-sources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/test/java</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-test-resources</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-resources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../assembly/src/test/resources</directory>
-                  <filtering>true</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
         </executions>
       </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <phase>initialize</phase>
-            <goals>
-              <goal>properties</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.eclipse.transformer</groupId>
-        <artifactId>transformer-maven-plugin</artifactId>
-        <configuration>
-          <rules>
-            <jakartaDefaults>true</jakartaDefaults>
-            <renames combine.children="append">
-              <rename>${project.basedir}/renames.properties</rename>
-            </renames>
-          </rules>
-          <classifier>jakarta</classifier>
-        </configuration>
-        <executions>
-          <execution>
-            <id>transform-sources</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-sources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-runtime</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${jakarta.runtime}</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-webapp</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${jakarta.webapp}</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-jakarta-resources</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-resources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-test-sources</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-test-sources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-test-resources</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-test-resources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.2.0</version>
-        <executions>
-          <execution>
-            <id>add-jakarta-source</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>add-source</goal>
-            </goals>
-            <configuration>
-              <sources>
-                <source>${basedir}/target/generated-sources/jakarta</source>
-              </sources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-jakarta-resource</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>add-resource</goal>
-            </goals>
-            <configuration>
-              <resources>
-                <resource>
-                  <directory>${basedir}/target/generated-resources/jakarta</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-jakarta-test-source</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>add-test-source</goal>
-            </goals>
-            <configuration>
-              <sources>
-                <source>${basedir}/target/generated-test-sources/jakarta</source>
-              </sources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-jakarta-test-resource</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>add-test-resource</goal>
-            </goals>
-            <configuration>
-              <resources>
-                <resource>
-                  <directory>${basedir}/target/generated-test-resources/jakarta</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
-        <configuration combine.children="append">
-          <warSourceDirectory>${jakarta.webapp}</warSourceDirectory>
-        </configuration>
       </plugin>
       <plugin>
         <artifactId>maven-surefire-plugin</artifactId>
@@ -527,6 +291,7 @@
         <dependency>
           <groupId>org.graalvm.js</groupId>
           <artifactId>js</artifactId>
+          <type>pom</type>
         </dependency>
         <dependency>
           <groupId>org.graalvm.js</groupId>
@@ -541,10 +306,10 @@
             <configuration>
               <webApp>
                 <contextPath>/camunda</contextPath>
-                <defaultsDescriptor>${jakarta.runtime}/develop/jetty/webdefault.xml</defaultsDescriptor>
+                <defaultsDescriptor>${project.basedir}/src/main/runtime/develop/jetty/webdefault.xml</defaultsDescriptor>
                 <resourceBases>
                   <resourceBase>${project.basedir}/target/webapp</resourceBase>
-                  <resourceBase>${jakarta.webapp}</resourceBase>
+                  <resourceBase>${project.basedir}/src/main/webapp</resourceBase>
                 </resourceBases>
               </webApp>
             </configuration>
@@ -560,7 +325,7 @@
                 </goals>
                 <configuration>
                   <sources>
-                    <source>${jakarta.runtime}/develop/java</source>
+                    <source>src/main/runtime/develop/java</source>
                   </sources>
                 </configuration>
               </execution>
@@ -572,7 +337,7 @@
                 <configuration>
                   <resources>
                     <resource>
-                      <directory>${jakarta.runtime}/develop/resources</directory>
+                      <directory>src/main/runtime/develop/resources</directory>
                     </resource>
                   </resources>
                 </configuration>
@@ -582,7 +347,7 @@
         </plugins>
       </build>
       <properties>
-        <java.resources.override>${jakarta.runtime}/develop/resources</java.resources.override>
+        <java.resources.override>src/main/runtime/develop/resources</java.resources.override>
       </properties>
     </profile>
 
@@ -666,10 +431,6 @@
       <activation>
         <jdk>[17,)</jdk>
       </activation>
-
-      <properties>
-        <version.spring.framework>${version.spring.framework6}</version.spring.framework>
-      </properties>
 
       <dependencies>
         <dependency>

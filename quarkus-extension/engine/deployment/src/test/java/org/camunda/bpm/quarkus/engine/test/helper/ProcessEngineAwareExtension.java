@@ -17,8 +17,13 @@
 package org.camunda.bpm.quarkus.engine.test.helper;
 
 import io.quarkus.arc.Arc;
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.bootstrap.app.AdditionalDependency;
+import io.quarkus.bootstrap.app.QuarkusBootstrap;
+import io.quarkus.test.QuarkusExtensionTest;
+import java.net.URISyntaxException;
+import java.nio.file.Path;
 import org.camunda.bpm.engine.ProcessEngine;
+import org.camunda.bpm.impl.juel.jakarta.el.ExpressionFactory;
 import org.camunda.bpm.engine.impl.test.TestHelper;
 import org.camunda.bpm.engine.test.Deployment;
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
@@ -29,11 +34,29 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.function.Supplier;
 
-public class ProcessEngineAwareExtension extends QuarkusUnitTest {
+public class ProcessEngineAwareExtension extends QuarkusExtensionTest {
 
   protected String deploymentId;
   protected Supplier<JavaArchive> archiveProducer;
   protected String withConfigurationResource;
+
+  public ProcessEngineAwareExtension() {
+    addBootstrapCustomizer(ProcessEngineAwareExtension::addShadedJuelJar);
+  }
+
+  /**
+   * Quarkus test bootstrap resolves workspace modules from their unshaded {@code target/classes}
+   * directory. The {@code camunda-juel} artifact is shaded and relocates the Jakarta EL API, so the
+   * shaded archive has to take precedence over the workspace classes.
+   */
+  public static void addShadedJuelJar(QuarkusBootstrap.Builder builder) {
+    try {
+      Path juelJar = Path.of(ExpressionFactory.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+      builder.addAdditionalApplicationArchive(new AdditionalDependency(juelJar, false, false));
+    } catch (URISyntaxException e) {
+      throw new IllegalStateException("Failed to locate shaded camunda-juel archive", e);
+    }
+  }
 
   @Override
   public void beforeEach(ExtensionContext context) throws Exception {
@@ -106,7 +129,7 @@ public class ProcessEngineAwareExtension extends QuarkusUnitTest {
   }
 
   @Override
-  public QuarkusUnitTest setArchiveProducer(Supplier<JavaArchive> archiveProducer) {
+  public QuarkusExtensionTest setArchiveProducer(Supplier<JavaArchive> archiveProducer) {
     this.archiveProducer = archiveProducer;
     return this;
   }

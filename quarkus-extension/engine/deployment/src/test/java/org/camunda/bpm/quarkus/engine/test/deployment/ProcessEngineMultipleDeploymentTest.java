@@ -24,7 +24,7 @@ import jakarta.inject.Inject;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import io.quarkus.test.QuarkusUnitTest;
+import io.quarkus.test.QuarkusExtensionTest;
 import org.camunda.bpm.engine.ProcessEngine;
 import org.camunda.bpm.engine.RepositoryService;
 import org.camunda.bpm.engine.repository.Deployment;
@@ -41,7 +41,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 public class ProcessEngineMultipleDeploymentTest {
 
   @RegisterExtension
-  protected static final QuarkusUnitTest unitTest = new ProcessEngineAwareExtension()
+  protected static final QuarkusExtensionTest unitTest = new ProcessEngineAwareExtension()
       .setArchiveProducer(() -> ShrinkWrap.create(JavaArchive.class)
           .addAsResource("org/camunda/bpm/quarkus/engine/test/deployment/simpleServiceTaskProcess.bpmn"));
 

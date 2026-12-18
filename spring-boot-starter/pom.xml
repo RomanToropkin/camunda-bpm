@@ -60,17 +60,6 @@
       </modules>
     </profile>
     <profile>
-      <id>distro-starter</id>
-      <!-- This profile is run in the release CI for building the enterprise artifacts
-          It can be removed if the distro job is merged with the assembly and
-          distro-ce is not used for building the spring boot starter -->
-      <modules>
-        <module>starter-webapp-core</module>
-        <module>starter-webapp</module>
-        <module>starter-qa</module>
-      </modules>
-    </profile>
-    <profile>
       <id>integration-test-spring-boot-starter</id>
       <modules>
         <!-- All modules that contain *IT.java test classes need to be listed here -->
@@ -87,8 +76,6 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-failsafe-plugin</artifactId>
-            <!-- 3.0.0-M3 provides support for Junit Jupiter tests -->
-            <version>3.0.0-M3</version>
             <executions>
               <execution>
                 <goals>
@@ -147,11 +134,10 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.0.0-M1</version>
         <configuration>
           <rules>
             <requireJavaVersion>
-              <version>[17,)</version>
+              <version>[25,)</version>
             </requireJavaVersion>
           </rules>
         </configuration>

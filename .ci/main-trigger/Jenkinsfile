@@ -10,8 +10,8 @@ pipeline {
   }
   environment {
     LOGGER_LOG_LEVEL = 'DEBUG'
-    MAVEN_VERSION = 'maven-3.8-latest'
-    DEF_JDK_VERSION = 'jdk-11-latest'
+    MAVEN_VERSION = 'maven-3.10-latest'
+    DEF_JDK_VERSION = 'jdk-25-latest'
   }
   options {
     buildDiscarder(logRotator(numToKeepStr: '5'))

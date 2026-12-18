@@ -22,6 +22,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.fail;
 
+import java.lang.reflect.Field;
 import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Map;
@@ -39,7 +40,7 @@ import org.camunda.connect.httpclient.impl.util.ParseUtil;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
-import org.mockito.internal.util.reflection.Whitebox;
+
 
 public class HttpRequestConfigTest {
 
@@ -319,7 +320,7 @@ public class HttpRequestConfigTest {
   @Test
   public void shouldNotChangeDefaultConfig() {
     // given
-    HttpClient client = (HttpClient) Whitebox.getInternalState(connector, "httpClient");
+    HttpClient client = (HttpClient) getInternalState(connector, "httpClient");
     connector.createRequest().url(EXAMPLE_URL).get()
         .configOption(RequestConfigOption.CONNECTION_TIMEOUT.getName(), Timeout.ofSeconds(10))
         .configOption(RequestConfigOption.CONNECTION_REQUEST_TIMEOUT.getName(), Timeout.ofSeconds(10))
@@ -328,7 +329,7 @@ public class HttpRequestConfigTest {
         .execute();
 
     // when
-    RequestConfig config = (RequestConfig) Whitebox.getInternalState(client, "defaultConfig");
+    RequestConfig config = (RequestConfig) getInternalState(client, "defaultConfig");
 
     // then
     assertThat(config.getMaxRedirects()).isEqualTo(50);
@@ -417,6 +418,22 @@ public class HttpRequestConfigTest {
       assertThat(e).hasCauseInstanceOf(ClassCastException.class);
       assertThat(e.getCause()).hasMessageContaining("java.lang.Integer cannot be cast to class java.util.Collection");
     }
+  }
+
+  private Object getInternalState(Object target, String fieldName) {
+    Class<?> type = target.getClass();
+    while (type != null) {
+      try {
+        Field field = type.getDeclaredField(fieldName);
+        field.setAccessible(true);
+        return field.get(target);
+      } catch (NoSuchFieldException e) {
+        type = type.getSuperclass();
+      } catch (IllegalAccessException e) {
+        throw new RuntimeException(e);
+      }
+    }
+    throw new IllegalArgumentException("No field '" + fieldName + "' on " + target.getClass());
   }
 
 }

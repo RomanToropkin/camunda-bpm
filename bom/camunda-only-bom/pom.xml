@@ -41,27 +41,12 @@
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-cdi</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm</groupId>
         <artifactId>camunda-engine-cdi-jakarta</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-spring</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-spring-6</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-rest-core</artifactId>
+        <artifactId>camunda-engine-spring-7</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
@@ -82,11 +67,6 @@
       <dependency>
         <groupId>org.camunda.bpm</groupId>
         <artifactId>camunda-engine-plugin-connect</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm.javaee</groupId>
-        <artifactId>camunda-ejb-client</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
@@ -121,12 +101,6 @@
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm</groupId>
-        <artifactId>camunda-engine-rest</artifactId>
-        <version>${project.version}</version>
-        <classifier>classes</classifier>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm</groupId>
         <artifactId>camunda-engine-rest-jakarta</artifactId>
         <version>${project.version}</version>
         <classifier>classes</classifier>
@@ -138,7 +112,7 @@
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm.webapp</groupId>
-        <artifactId>camunda-webapp</artifactId>
+        <artifactId>camunda-webapp-jakarta</artifactId>
         <version>${project.version}</version>
         <type>war</type>
       </dependency>
@@ -146,26 +120,8 @@
         <groupId>org.camunda.bpm.webapp</groupId>
         <artifactId>camunda-webapp-jakarta</artifactId>
         <version>${project.version}</version>
-        <type>war</type>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm.webapp</groupId>
-        <artifactId>camunda-webapp</artifactId>
-        <version>${project.version}</version>
         <type>jar</type>
         <classifier>classes</classifier>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm.webapp</groupId>
-        <artifactId>camunda-webapp-jakarta</artifactId>
-        <version>${project.version}</version>
-        <type>jar</type>
-        <classifier>classes</classifier>
-      </dependency>
-      <dependency>
-        <groupId>org.camunda.bpm.webapp</groupId>
-        <artifactId>camunda-webapp-webjar-ee</artifactId>
-        <version>${project.version}</version>
       </dependency>
       <dependency>
         <groupId>org.camunda.bpm.springboot</groupId>

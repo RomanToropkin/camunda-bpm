@@ -22,16 +22,13 @@
     <module>bom</module>
     <module>core</module>
     <module>dataformat-json-jackson</module>
-    <module>dataformat-xml-dom</module>
+    <module>dataformat-xml-dom-jakarta</module>
     <module>dataformat-all</module>
   </modules>
 
   <properties>
     <json-junit-fluent.version>1.1.6</json-junit-fluent.version>
-    <powermock.version>2.0.9</powermock.version>
-    <mockito.version>3.3.3</mockito.version>
     <spin.version.old>7.23.0</spin.version.old>
-    <plugin.version.javadoc>3.3.1</plugin.version.javadoc>
 
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <additionalparam>-Xdoclint:none</additionalparam>
@@ -53,24 +50,6 @@
         <version>${version.jackson}</version>
         <scope>import</scope>
         <type>pom</type>
-      </dependency>
-
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-module-junit4</artifactId>
-        <version>${powermock.version}</version>
-      </dependency>
-
-      <dependency>
-        <groupId>org.mockito</groupId>
-        <artifactId>mockito-core</artifactId>
-        <version>${mockito.version}</version>
-      </dependency>      
-
-      <dependency>
-        <groupId>org.powermock</groupId>
-        <artifactId>powermock-api-mockito2</artifactId>
-        <version>${powermock.version}</version>
       </dependency>
 
       <dependency>
@@ -106,13 +85,19 @@
       <dependency>
         <groupId>jakarta.xml.bind</groupId>
         <artifactId>jakarta.xml.bind-api</artifactId>
-        <version>${version.xml.bind-api}</version>
+        <version>${version.jakarta.xml.bind-api}</version>
       </dependency>
 
       <dependency>
-        <groupId>com.sun.xml.bind</groupId>
-        <artifactId>jaxb-impl</artifactId>
-        <version>${version.xml.jaxb-impl}</version>
+        <groupId>jakarta.activation</groupId>
+        <artifactId>jakarta.activation-api</artifactId>
+        <version>${version.jakarta.activation-api}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>org.glassfish.jaxb</groupId>
+        <artifactId>jaxb-runtime</artifactId>
+        <version>${version.jaxb.runtime}</version>
       </dependency>
 
       <dependency>
@@ -145,7 +130,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>2.22.1</version>
+          <version>${plugin.version.surefire}</version>
           <configuration>
             <redirectTestOutputToFile>true</redirectTestOutputToFile>
           </configuration>
@@ -153,7 +138,7 @@
         <plugin>
           <groupId>org.apache.felix</groupId>
           <artifactId>maven-bundle-plugin</artifactId>
-          <version>3.5.0</version>
+          <version>${plugin.version.maven-bundle}</version>
           <configuration>
             <instructions>
               <Export-Package>org.camunda.spin*</Export-Package>
@@ -186,15 +171,6 @@
           </plugin>
         </plugins>
       </build>
-    </profile>
-    <profile>
-      <id>jdk11</id>
-      <activation>
-        <jdk>[11,)</jdk>
-      </activation>
-      <modules>
-        <module>dataformat-xml-dom-jakarta</module>
-      </modules>
     </profile>
   </profiles>
 

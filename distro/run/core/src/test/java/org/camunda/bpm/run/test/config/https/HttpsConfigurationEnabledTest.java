@@ -24,6 +24,7 @@ import org.camunda.bpm.run.CamundaBpmRun;
 import org.camunda.bpm.run.test.AbstractRestTest;
 import org.camunda.bpm.run.test.util.TestUtils;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
@@ -43,6 +44,11 @@ public class HttpsConfigurationEnabledTest extends AbstractRestTest {
   @Rule
   public ExpectedException exceptionRule = ExpectedException.none();
 
+  @BeforeClass
+  public static void trustSelfSignedSSLBeforeContextStarts() throws Exception {
+    TestUtils.trustSelfSignedSSL();
+  }
+
   @Before
   public void init() throws Exception {
     TestUtils.trustSelfSignedSSL();
@@ -54,7 +60,7 @@ public class HttpsConfigurationEnabledTest extends AbstractRestTest {
     String url = "https://localhost:" + localPort + CONTEXT_PATH + "/task";
 
     // when
-    ResponseEntity<List> response = testRestTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>(null), List.class);
+    ResponseEntity<List> response = testRestTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>((Object) null), List.class);
 
     // then
     assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
@@ -70,6 +76,6 @@ public class HttpsConfigurationEnabledTest extends AbstractRestTest {
     exceptionRule.expectMessage("I/O error on GET request for \"http://localhost:8080/engine-rest/task\":");
 
     // then
-    ResponseEntity<String> response = testRestTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>(null), String.class);
+    ResponseEntity<String> response = testRestTemplate.exchange(url, HttpMethod.GET, new HttpEntity<>((Object) null), String.class);
   }
 }

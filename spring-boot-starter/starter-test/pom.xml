@@ -37,6 +37,13 @@
       </exclusions>
     </dependency>
 
+    <!-- explicit JUnit 4 API for public helper classes -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <scope>compile</scope>
+    </dependency>
+
     <dependency>
       <groupId>org.camunda.bpm</groupId>
       <artifactId>camunda-engine</artifactId>

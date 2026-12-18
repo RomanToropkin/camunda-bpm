@@ -5,7 +5,10 @@
 > [!Caution]
 > **Camunda 7 Community Edition (CE)** is **End of Life (EoL)**, and the Enterprise Edition entered long-term support, receiving only maintenance improvements as well as bug and security fixes. Looking ahead, [Camunda 8](https://github.com/camunda/camunda) is the successor to this product, so we strongly encourage you to explore it and contribute there instead. You can also read more about the timeline of [Camunda 7 Enterprise End of Life](https://camunda.com/blog/2025/02/camunda-7-enterprise-end-of-life-extension/) (EoL). 
 
-Camunda Platform 7 is a flexible framework for workflow and process automation. Its core is a native BPMN 2.0 process engine that runs inside the Java Virtual Machine. It can be embedded inside any Java application and any Runtime Container. It integrates with Java EE 6 and is a perfect match for the Spring Framework. On top of the process engine, you can choose from a stack of tools for human workflow management, operations and monitoring.
+Camunda Platform 7 is a flexible framework for workflow and process automation. Its core is a native BPMN 2.0 process engine that runs inside the Java Virtual Machine. It can be embedded inside any Java application and any Runtime Container. It integrates with Jakarta EE 11 and is a perfect match for Spring Framework 7.1 / Spring Boot 4.2. On top of the process engine, you can choose from a stack of tools for human workflow management, operations and monitoring.
+
+> [!IMPORTANT]
+> This line requires **Java 25** and **Maven 3.10.2** and targets **Jakarta EE 11** and **Spring Boot 4.2**. See the [migration guide](docs/migration/JAVA-25-SPRING-BOOT-4.md) and [breaking changes](docs/migration/BREAKING_CHANGES.md) when upgrading from javax / Spring 5/6 versions.
 
 - Web Site: https://www.camunda.org/
 - Getting Started: https://docs.camunda.org/get-started/
@@ -48,7 +51,7 @@ In contrast to other vendor BPM platforms, Camunda Platform 7 strives to be high
 
 ### Highly Integrable
 
-Out of the box, Camunda Platform 7 provides infrastructure-level integration with Java EE Application Servers and Servlet Containers.
+Out of the box, Camunda Platform 7 provides infrastructure-level integration with Jakarta EE Application Servers and Servlet Containers.
 
 ### Embeddable
 

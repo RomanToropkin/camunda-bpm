@@ -35,7 +35,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
-        <version>3.0.0-M1</version>
+        <version>${plugin.version.enforcer}</version>
         <executions>
           <execution>
             <id>enforce-java</id>
@@ -45,11 +45,11 @@
             <configuration>
               <rules>
                 <requireJavaVersion>
-                  <version>[11,)</version>
+                  <version>[25,)</version>
                   <message>
                     *****************************************************************************************************
                     *                                                                                                   *
-                    *                You must use at least JDK 11 to compile Camunda Platform Wildfly!!!                *
+                    *                You must use at least JDK 25 to compile Camunda Platform Wildfly!!!                *
                     *                                                                                                   *
                     *****************************************************************************************************
                   </message>

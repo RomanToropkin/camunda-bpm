@@ -31,7 +31,7 @@
 
     <dependency>
       <groupId>org.camunda.spin</groupId>
-      <artifactId>camunda-spin-dataformat-xml-dom</artifactId>
+      <artifactId>camunda-spin-dataformat-xml-dom-jakarta</artifactId>
     </dependency>
 
     <dependency>
@@ -40,8 +40,13 @@
     </dependency>
 
     <dependency>
-      <groupId>com.sun.xml.bind</groupId>
-      <artifactId>jaxb-impl</artifactId>
+      <groupId>jakarta.activation</groupId>
+      <artifactId>jakarta.activation-api</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.glassfish.jaxb</groupId>
+      <artifactId>jaxb-runtime</artifactId>
     </dependency>
 
   </dependencies>
@@ -51,7 +56,6 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-shade-plugin</artifactId>
-        <version>3.5.0</version>
         <executions>
           <execution>
             <phase>package</phase>
@@ -104,12 +108,16 @@
                   <shadedPattern>spinjar.com.sun.xml.txw2</shadedPattern>
                 </relocation>
                 <relocation>
-                  <pattern>javax.xml.bind</pattern>
-                  <shadedPattern>spinjar.javax.xml.bind</shadedPattern>
+                  <pattern>org.glassfish.jaxb</pattern>
+                  <shadedPattern>spinjar.org.glassfish.jaxb</shadedPattern>
                 </relocation>
                 <relocation>
-                  <pattern>javax.activation</pattern>
-                  <shadedPattern>spinjar.javax.activation</shadedPattern>
+                  <pattern>jakarta.xml.bind</pattern>
+                  <shadedPattern>spinjar.jakarta.xml.bind</shadedPattern>
+                </relocation>
+                <relocation>
+                  <pattern>jakarta.activation</pattern>
+                  <shadedPattern>spinjar.jakarta.activation</shadedPattern>
                 </relocation>
               </relocations>
               <transformers>
@@ -117,9 +125,9 @@
               </transformers>
               <filters>
                 <filter>
-                  <artifact>com.sun.xml.bind:*</artifact>
+                  <artifact>org.glassfish.jaxb:*</artifact>
                   <excludes>
-                    <exclude>META-INF/services/javax.xml.bind.JAXBContext</exclude>
+                    <exclude>META-INF/services/jakarta.xml.bind.JAXBContext</exclude>
                   </excludes>
                 </filter>
                 <filter>

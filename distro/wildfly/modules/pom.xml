@@ -114,6 +114,7 @@
     <dependency>
       <groupId>org.graalvm.js</groupId>
       <artifactId>js</artifactId>
+      <type>pom</type>
     </dependency>
     <dependency>
       <groupId>org.graalvm.js</groupId>
@@ -265,6 +266,40 @@
                 <copy todir="target/modules" flatten="false">
                   <fileset dir="src/main/modules" />
                 </copy>
+
+                <delete>
+                  <fileset dir="target/modules" includes="**/*.pom" />
+                </delete>
+
+                <!-- consolidate the GraalJS 25 modular artifacts into the WildFly module layout -->
+                <mkdir dir="target/modules/org/graalvm/js/js/main" />
+                <move todir="target/modules/org/graalvm/js/js/main" flatten="true">
+                  <fileset dir="target/modules/org/graalvm/js/js-language" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/truffle/truffle-runtime" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/truffle/truffle-compiler" includes="**/*.jar" />
+                </move>
+                <delete dir="target/modules/org/graalvm/js/js-language" />
+                <delete dir="target/modules/org/graalvm/truffle/truffle-runtime" />
+                <delete dir="target/modules/org/graalvm/truffle/truffle-compiler" />
+                <mkdir dir="target/modules/org/graalvm/sdk/graal-sdk/main" />
+                <move todir="target/modules/org/graalvm/sdk/graal-sdk/main" flatten="true">
+                  <fileset dir="target/modules/org/graalvm/polyglot/polyglot" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/sdk/collections" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/sdk/nativeimage" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/sdk/jniutils" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/sdk/word" includes="**/*.jar" />
+                </move>
+                <delete dir="target/modules/org/graalvm/polyglot" />
+                <delete dir="target/modules/org/graalvm/sdk/collections" />
+                <delete dir="target/modules/org/graalvm/sdk/nativeimage" />
+                <delete dir="target/modules/org/graalvm/sdk/jniutils" />
+                <delete dir="target/modules/org/graalvm/sdk/word" />
+                <mkdir dir="target/modules/com/ibm/icu/icu4j/main" />
+                <move todir="target/modules/com/ibm/icu/icu4j/main" flatten="true">
+                  <fileset dir="target/modules/org/graalvm/shadowed/icu4j" includes="**/*.jar" />
+                  <fileset dir="target/modules/org/graalvm/shadowed/xz" includes="**/*.jar" />
+                </move>
+                <delete dir="target/modules/org/graalvm/shadowed" />
 
                 <replace dir="target/modules" token="@project.version@" value="${project.version}">
                   <include name="**/module.xml" />

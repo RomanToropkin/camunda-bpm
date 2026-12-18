@@ -23,13 +23,11 @@ import org.camunda.bpm.engine.RuntimeService;
 import org.camunda.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.camunda.bpm.engine.impl.diagnostics.DiagnosticsRegistry;
 import org.camunda.bpm.engine.impl.telemetry.dto.ApplicationServerImpl;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.camunda.bpm.engine.runtime.ProcessInstance;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.junit4.SpringRunner;
 
-@RunWith(SpringRunner.class)
 @SpringBootTest(classes = { Application.class },
                 webEnvironment = SpringBootTest.WebEnvironment.NONE)
 public class SimpleApplicationIT {
@@ -43,7 +41,29 @@ public class SimpleApplicationIT {
   @Test
   public void shouldStartApplicationSuccessfully() {
     // then no exception due to missing classes is thrown
+    assertThat(processEngine).isNotNull();
+    assertThat(processEngine.getName()).isNotBlank();
     assertThat(runtimeService).isNotNull();
+  }
+
+  @Test
+  public void shouldStartProcess() {
+    // given
+    processEngine.getRepositoryService()
+      .createDeployment()
+      .name("simple-test")
+      .addClasspathResource("simpleTestProcess.bpmn")
+      .deploy();
+
+    // when
+    ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("simpleTestProcess");
+
+    // then
+    assertThat(processInstance).isNotNull();
+    assertThat(processInstance.isEnded()).isTrue();
+    assertThat(runtimeService.createProcessInstanceQuery()
+      .processInstanceId(processInstance.getId())
+      .count()).isZero();
   }
 
   /**

@@ -16,54 +16,15 @@
  */
 package org.camunda.bpm.application.impl;
 
-import jakarta.ejb.EJBException;
 import org.camunda.bpm.application.ProcessApplicationInterface;
-import org.camunda.bpm.application.ProcessApplicationReference;
-import org.camunda.bpm.application.ProcessApplicationUnavailableException;
-import org.camunda.bpm.engine.ProcessEngine;
-import org.camunda.bpm.engine.impl.ProcessEngineLogger;
 
 /**
- * <p>A reference to an EJB process application.</p>
- *
- * <p>An EJB process application is an EJB Session Bean that can be looked up in JNDI.</p>
- *
- * @author Daniel Meyer
- *
+ * @deprecated use {@link EjbProcessApplicationReference}; it is Jakarta-only.
  */
-public class JakartaEjbProcessApplicationReference implements ProcessApplicationReference {
-
-  private static ProcessApplicationLogger LOG = ProcessEngineLogger.PROCESS_APPLICATION_LOGGER;
-
-  /** this is an EjbProxy and can be cached */
-  protected ProcessApplicationInterface selfReference;
-
-  /** the name of the process application */
-  protected String processApplicationName;
+@Deprecated
+public class JakartaEjbProcessApplicationReference extends EjbProcessApplicationReference {
 
   public JakartaEjbProcessApplicationReference(ProcessApplicationInterface selfReference, String name) {
-    this.selfReference = selfReference;
-    this.processApplicationName = name;
+    super(selfReference, name);
   }
-
-  @Override
-  public String getName() {
-    return processApplicationName;
-  }
-
-  @Override
-  public ProcessApplicationInterface getProcessApplication() throws ProcessApplicationUnavailableException {
-    try {
-      // check whether process application is still deployed
-      selfReference.getName();
-    } catch (EJBException e) {
-      throw LOG.processApplicationUnavailableException(processApplicationName, e);
-    }
-    return selfReference;
-  }
-
-  public void processEngineStopping(ProcessEngine processEngine) throws ProcessApplicationUnavailableException {
-    // do nothing.
-  }
-
 }

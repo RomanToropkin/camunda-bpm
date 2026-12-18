@@ -18,7 +18,6 @@
 
   <properties>
     <rest.http.port>38081</rest.http.port>
-    <version.resteasy>6.2.3.Final</version.resteasy>
   </properties>
 
   <dependencyManagement>
@@ -92,6 +91,7 @@
     <dependency>
       <groupId>jakarta.activation</groupId>
       <artifactId>jakarta.activation-api</artifactId>
+      <version>${version.jakarta.activation-api}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -102,6 +102,7 @@
     <dependency>
       <groupId>jakarta.xml.bind</groupId>
       <artifactId>jakarta.xml.bind-api</artifactId>
+      <version>${version.jakarta.xml.bind-api}</version>
       <scope>provided</scope>
     </dependency>
 
@@ -206,230 +207,42 @@
       <scope>test</scope>
     </dependency>
 
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-test</artifactId>
+      <version>${version.spring.framework}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-web</artifactId>
+      <version>${version.spring.framework}</version>
+      <scope>test</scope>
+    </dependency>
+
   </dependencies>
 
   <build>
     <plugins>
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
-        <executions>
-          <execution>
-            <phase>initialize</phase>
-            <goals>
-              <goal>properties</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-
-      <plugin>
-        <artifactId>maven-resources-plugin</artifactId>
-        <executions>
-          <!-- copy main sources & resources -->
-          <execution>
-            <id>copy-main-sources</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-sources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/main/java</directory>
-                  <filtering>false</filtering>
-                  <excludes>
-                    <exclude>**/EmptyBodyFilter.java</exclude>
-                  </excludes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-main-resources</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-resources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/main/resources</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <!-- copy test sources & resources -->
-          <execution>
-            <id>copy-test-sources</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-sources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/test/java</directory>
-                  <filtering>false</filtering>
-                  <excludes>
-                      <exclude>**/TomcatServerBootstrap.java</exclude>
-                  </excludes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-test-sources-resteasy</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-sources/jakarta-resteasy</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/test/java-resteasy</directory>
-                  <filtering>false</filtering>
-                  <excludes>
-                    <exclude>**/ResteasyTomcatServerBootstrap.java</exclude>
-                    <exclude>**/ResteasySpecifics.java</exclude>
-                  </excludes>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-test-resources</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-resources/jakarta</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/test/resources</directory>
-                  <filtering>true</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>copy-test-resources-resteasy</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>copy-resources</goal>
-            </goals>
-            <configuration>
-              <outputDirectory>${project.build.directory}/generated-test-resources/jakarta-resteasy</outputDirectory>
-              <resources>
-                <resource>
-                  <directory>${basedir}/../engine-rest/src/test/resources-resteasy</directory>
-                  <filtering>false</filtering>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
-      <plugin>
-        <groupId>org.eclipse.transformer</groupId>
-        <artifactId>transformer-maven-plugin</artifactId>
-        <!-- sources & test-sources -->
-        <executions>
-          <execution>
-            <id>transform-jakarta-sources</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-sources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-jakarta-test-sources</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-test-sources/jakarta</transformDirectory>
-            </configuration>
-          </execution>
-          <!-- resteasy test-sources & test-resources -->
-          <execution>
-            <id>transform-jakarta-test-sources-resteasy</id>
-            <phase>generate-test-sources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-test-sources/jakarta-resteasy</transformDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>transform-jakarta-test-resources-resteasy</id>
-            <phase>generate-test-resources</phase>
-            <goals>
-              <goal>transform</goal>
-            </goals>
-            <configuration>
-              <transformDirectory>${project.build.directory}/generated-test-resources/jakarta-resteasy</transformDirectory>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
-      <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
         <executions>
           <execution>
-            <id>add-jakarta-source</id>
-            <phase>generate-sources</phase>
-            <goals>
-              <goal>add-source</goal>
-            </goals>
-            <configuration>
-              <sources>
-                <source>${project.build.directory}/generated-sources/jakarta</source>
-              </sources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-jakarta-resource</id>
-            <phase>generate-resources</phase>
-            <goals>
-              <goal>add-resource</goal>
-            </goals>
-            <configuration>
-              <resources>
-                <resource>
-                  <directory>${project.build.directory}/generated-resources/jakarta</directory>
-                </resource>
-              </resources>
-            </configuration>
-          </execution>
-          <execution>
-            <id>add-jakarta-test-source</id>
+            <id>add-resteasy-test-source</id>
             <phase>generate-test-sources</phase>
             <goals>
               <goal>add-test-source</goal>
             </goals>
             <configuration>
               <sources>
-                <source>${project.build.directory}/generated-test-sources/jakarta</source>
+                <source>${basedir}/src/test/java-resteasy</source>
               </sources>
             </configuration>
           </execution>
           <execution>
-            <id>add-jakarta-test-resource</id>
+            <id>add-resteasy-test-resource</id>
             <phase>generate-test-resources</phase>
             <goals>
               <goal>add-test-resource</goal>
@@ -437,7 +250,7 @@
             <configuration>
               <resources>
                 <resource>
-                  <directory>${project.build.directory}/generated-test-resources/jakarta</directory>
+                  <directory>${basedir}/src/test/resources-resteasy</directory>
                 </resource>
               </resources>
             </configuration>
@@ -486,6 +299,7 @@
           <skipTests>true</skipTests>
           <systemPropertyVariables>
             <restEasyVersion>${version.resteasy}</restEasyVersion>
+            <user.timezone>UTC</user.timezone>
           </systemPropertyVariables>
         </configuration>
       </plugin>
@@ -513,7 +327,6 @@
       </activation>
 
       <properties>
-        <version.netty>4.1.89.Final</version.netty>
         <version.undertow>2.3.0.Final</version.undertow>
       </properties>
 
@@ -534,17 +347,6 @@
           <artifactId>resteasy-undertow</artifactId>
           <scope>test</scope>
         </dependency>
-        <dependency>
-          <groupId>org.jboss.resteasy</groupId>
-          <artifactId>resteasy-netty4</artifactId>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>io.netty</groupId>
-          <artifactId>netty-all</artifactId>
-          <version>${version.netty}</version>
-          <scope>test</scope>
-        </dependency>
       </dependencies>
 
       <build>
@@ -555,37 +357,6 @@
             <configuration>
               <skipTests>false</skipTests>
             </configuration>
-          </plugin>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>build-helper-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>add-jakarta-resteasy-test-source</id>
-                <phase>generate-test-sources</phase>
-                <goals>
-                  <goal>add-test-source</goal>
-                </goals>
-                <configuration>
-                  <sources>
-                    <source>${basedir}/src/test/java-resteasy</source>
-                    <source>${project.build.directory}/generated-test-sources/jakarta-resteasy</source>
-                  </sources>
-                </configuration>
-              </execution>
-              <execution>
-                <id>add-jakarta-resteasy-test-resource</id>
-                <phase>generate-test-resources</phase>
-                <goals>
-                  <goal>add-test-resource</goal>
-                </goals>
-                <configuration>
-                  <resources>
-                    <resource><directory>${project.build.directory}/generated-test-resources/jakarta-resteasy</directory></resource>
-                  </resources>
-                </configuration>
-              </execution>
-            </executions>
           </plugin>
         </plugins>
       </build>
@@ -595,10 +366,7 @@
       <id>wildfly-compatibility</id>
 
       <properties>
-        <version.netty>4.1.89.Final</version.netty>
         <version.undertow>2.3.0.Final</version.undertow>
-        <!-- Test with Resteasy version used by Wildfly 27.0.0.Final -->
-        <version.resteasy>6.2.1.Final</version.resteasy>
       </properties>
 
       <dependencies>
@@ -618,17 +386,6 @@
           <artifactId>resteasy-undertow</artifactId>
           <scope>test</scope>
         </dependency>
-        <dependency>
-          <groupId>org.jboss.resteasy</groupId>
-          <artifactId>resteasy-netty4</artifactId>
-          <scope>test</scope>
-        </dependency>
-        <dependency>
-          <groupId>io.netty</groupId>
-          <artifactId>netty-all</artifactId>
-          <version>${version.netty}</version>
-          <scope>test</scope>
-        </dependency>
       </dependencies>
 
       <build>
@@ -640,92 +397,8 @@
               <skipTests>false</skipTests>
             </configuration>
           </plugin>
-          <plugin>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>build-helper-maven-plugin</artifactId>
-            <executions>
-              <execution>
-                <id>add-jakarta-resteasy-test-source</id>
-                <phase>generate-test-sources</phase>
-                <goals>
-                  <goal>add-test-source</goal>
-                </goals>
-                <configuration>
-                  <sources>
-                    <source>${basedir}/src/test/java-resteasy</source>
-                    <source>${project.build.directory}/generated-test-sources/jakarta-resteasy</source>
-                  </sources>
-                </configuration>
-              </execution>
-              <execution>
-                <id>add-jakarta-resteasy-test-resource</id>
-                <phase>generate-test-resources</phase>
-                <goals>
-                  <goal>add-test-resource</goal>
-                </goals>
-                <configuration>
-                  <resources>
-                    <resource><directory>${project.build.directory}/generated-test-resources/jakarta-resteasy</directory></resource>
-                  </resources>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
         </plugins>
       </build>
-    </profile>
-
-    <profile>
-      <id>below-jdk17</id>
-      <activation>
-        <jdk>(,17)</jdk>
-      </activation>
-
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <configuration>
-              <testExcludes>
-                <exclude>**/AuthenticationFilterPathMatchingTest.java</exclude>
-              </testExcludes>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-
-    <profile>
-      <id>jdk17-and-onwards</id>
-      <activation>
-        <jdk>[17,)</jdk>
-      </activation>
-
-      <properties>
-        <version.spring.framework>${version.spring.framework6}</version.spring.framework>
-      </properties>
-
-      <dependencies>
-        <dependency>
-          <groupId>org.springframework</groupId>
-          <artifactId>spring-test</artifactId>
-          <version>${version.spring.framework}</version>
-          <scope>test</scope>
-          <exclusions>
-            <exclusion>
-              <groupId>org.springframework</groupId>
-              <artifactId>spring-jcl</artifactId>
-            </exclusion>
-          </exclusions>
-        </dependency>
-        <dependency>
-          <groupId>org.springframework</groupId>
-          <artifactId>spring-web</artifactId>
-          <version>${version.spring.framework}</version>
-          <scope>test</scope>
-        </dependency>
-      </dependencies>
     </profile>
   </profiles>
 

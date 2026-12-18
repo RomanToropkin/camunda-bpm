@@ -1,11 +1,16 @@
 <module xmlns="urn:jboss:module:1.0" name="org.graalvm.sdk.graal-sdk">
   <resources>
-    <resource-root path="graal-sdk-@version.graal.js@.jar" />
+    <resource-root path="collections-@version.graal.js@.jar" />
+    <resource-root path="nativeimage-@version.graal.js@.jar" />
+    <resource-root path="word-@version.graal.js@.jar" />
+    <resource-root path="jniutils-@version.graal.js@.jar" />
+    <resource-root path="polyglot-@version.graal.js@.jar" />
   </resources>
 
   <dependencies>
     <module name="java.base" />
     <module name="java.logging" />
+    <module name="java.management" />
     <module name="sun.jdk" />
   </dependencies>
 </module>
