@@ -21,6 +21,13 @@
 
    <dependencyManagement>
      <dependencies>
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>2.13.1</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
        <dependency>
          <groupId>org.camunda.bpm</groupId>
          <artifactId>camunda-bom</artifactId>
@@ -55,6 +62,16 @@
   </dependencies>
 
   <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- Historical fixture: keep the legacy Java 11 target and exclude this module from the release 25 rule. -->
+          <release>11</release>
+        </configuration>
+      </plugin>
+    </plugins>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
@@ -103,12 +120,13 @@
                   <goal>unpack</goal>
                 </goals>
                 <configuration>
+                  <includes>**/upgrade/*.sql,**/liquibase/**/*</includes>
                   <artifactItems>
                     <artifactItem>
-                      <groupId>org.camunda.bpm.distro</groupId>
-                      <artifactId>camunda-sql-scripts</artifactId>
+                      <groupId>org.camunda.bpm</groupId>
+                      <artifactId>camunda-engine</artifactId>
                       <version>7.17.0</version>
-                      <type>test-jar</type>
+                      <type>jar</type>
                       <outputDirectory>${project.build.directory}/scripts-current</outputDirectory>
                       <overWrite>true</overWrite>
                     </artifactItem>
@@ -135,6 +153,31 @@
                 <phase>process-test-classes</phase>
                 <configuration>
                   <mainClass>org.camunda.bpm.qa.upgrade.TestFixture</mainClass>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>copy-legacy-sql-scripts</id>
+                <phase>process-test-sources</phase>
+                <goals>
+                  <goal>run</goal>
+                </goals>
+                <configuration>
+                  <target>
+                    <mkdir dir="${project.build.directory}/scripts-current/sql/upgrade" />
+                    <copy todir="${project.build.directory}/scripts-current/sql/upgrade" flatten="true" overwrite="true">
+                      <fileset dir="${project.build.directory}/scripts-current/org/camunda/bpm/engine/db/upgrade" includes="*.sql" />
+                    </copy>
+                    <mkdir dir="${project.build.directory}/scripts-current/sql/liquibase" />
+                    <copy todir="${project.build.directory}/scripts-current/sql/liquibase" overwrite="true">
+                      <fileset dir="${project.build.directory}/scripts-current/org/camunda/bpm/engine/db/liquibase" includes="**/*" />
+                    </copy>
+                  </target>
                 </configuration>
               </execution>
             </executions>

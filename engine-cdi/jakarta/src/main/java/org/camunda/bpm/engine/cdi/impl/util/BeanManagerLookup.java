@@ -31,19 +31,21 @@ public class BeanManagerLookup {
   public static String jndiName;
 
   public static BeanManager getBeanManager() {
-    
+    // Prefer the BeanManager provided by the CDI extension. This is scoped to the
+    // web application classloader and remains correct when multiple applications
+    // share a container-level Weld installation whose JNDI factory uses a static slot.
+    if (localInstance != null) {
+      return localInstance;
+    }
+
     BeanManager beanManager = lookupBeanManagerInJndi();
-    
+
     if(beanManager != null) {
       return beanManager;
-      
+
     } else {
-      if (localInstance != null) {
-        return localInstance;
-      } else {
-        throw new ProcessEngineException(
-            "Could not lookup beanmanager in jndi. If no jndi is available, set the beanmanger to the 'localInstance' property of this class.");
-      }
+      throw new ProcessEngineException(
+          "Could not lookup beanmanager in jndi. If no jndi is available, set the beanmanger to the 'localInstance' property of this class.");
     }
   }
 

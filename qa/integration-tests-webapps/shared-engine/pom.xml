@@ -204,7 +204,7 @@
               <!-- Container configuration -->
               <container>
                 <type>installed</type>
-                <containerId>tomcat10x</containerId>
+                <containerId>tomcat11x</containerId>
                 <append>false</append>
                 <home>${tomcat.runtime}</home>
                 <timeout>${cargo.timeout}</timeout>
@@ -277,7 +277,6 @@
           <plugin>
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-failsafe-plugin</artifactId>
-            <version>3.0.0-M3</version>
             <configuration>
               <redirectTestOutputToFile>true</redirectTestOutputToFile>
               <dependenciesToScan>

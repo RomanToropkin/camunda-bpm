@@ -118,6 +118,11 @@
       </dependency>
       <dependency>
         <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${version.slf4j}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.slf4j</groupId>
         <artifactId>jul-to-slf4j</artifactId>
         <version>${version.slf4j}</version>
       </dependency>
@@ -316,7 +321,7 @@
       </dependency>
 
       <dependency>
-        <groupId>com.github.tomakehurst</groupId>
+        <groupId>org.wiremock</groupId>
         <artifactId>wiremock</artifactId>
         <version>${version.wiremock}</version>
         <scope>test</scope>
@@ -347,6 +352,11 @@
       <dependency>
         <groupId>org.testcontainers</groupId>
         <artifactId>testcontainers-mssqlserver</artifactId>
+        <version>${version.testcontainers}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.testcontainers</groupId>
+        <artifactId>testcontainers-mariadb</artifactId>
         <version>${version.testcontainers}</version>
       </dependency>
 

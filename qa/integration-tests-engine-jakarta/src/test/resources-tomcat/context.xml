@@ -1,5 +1,9 @@
 <Context antiResourceLocking="true">
 
+   <JarScanner scanClassPath="false">
+      <JarScanFilter tldSkip="*" />
+   </JarScanner>
+
    <Resource name="BeanManager" 
       auth="Container"
       type="jakarta.enterprise.inject.spi.BeanManager"

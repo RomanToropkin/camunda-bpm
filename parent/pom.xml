@@ -61,7 +61,7 @@
     <version.junit>4.13.2</version.junit>
     <version.assertj>3.27.7</version.assertj>
     <version.mockito>5.24.0</version.mockito>
-    <version.wiremock>2.27.2</version.wiremock>
+    <version.wiremock>3.13.2</version.wiremock>
     <version.testcontainers>2.0.5</version.testcontainers>
     <version.unirest-java>2.3.10</version.unirest-java>
 
@@ -73,7 +73,7 @@
 
     <version.tomcat>11.0.27</version.tomcat>
 
-    <version.arquillian>1.1.10.Final</version.arquillian>
+    <version.arquillian>1.10.2.Final</version.arquillian>
     <version.shrinkwrap.resolvers>2.2.2</version.shrinkwrap.resolvers>
     <version.selenium>4.51.0</version.selenium>
     <version.freemarker>2.3.31</version.freemarker>
@@ -184,7 +184,7 @@
             <systemPropertyVariables>
               <myWorkingDir>${project.build.directory}</myWorkingDir>
             </systemPropertyVariables>
-            <argLine>-Xmx968m -Duser.language=en -Duser.region=US -XX:+HeapDumpOnOutOfMemoryError
+            <argLine>-Xmx968m -Duser.language=en -Duser.region=US -Duser.timezone=UTC -XX:+HeapDumpOnOutOfMemoryError
               -XX:HeapDumpPath=${project.build.directory}/heap_dump.hprof
               --add-opens=java.base/java.util=ALL-UNNAMED
               --add-opens=java.base/java.lang=ALL-UNNAMED</argLine>
@@ -196,7 +196,7 @@
           <artifactId>maven-failsafe-plugin</artifactId>
           <version>${plugin.version.failsafe}</version>
           <configuration>
-            <argLine>-Xmx968m</argLine>
+            <argLine>-Xmx968m -Duser.timezone=UTC</argLine>
             <runOrder>balanced</runOrder>
           </configuration>
           <executions>
@@ -277,7 +277,7 @@
         <plugin>
           <groupId>org.codehaus.cargo</groupId>
           <artifactId>cargo-maven3-plugin</artifactId>
-          <version>1.10.20</version>
+          <version>1.10.30</version>
         </plugin>
         <plugin>
           <groupId>net.kennychua</groupId>

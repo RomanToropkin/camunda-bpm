@@ -18,13 +18,14 @@
   <properties>
     <!-- Needs to be updated after a new WildFly release -->
     <wildfly.container.adapter.groupId>org.wildfly.arquillian</wildfly.container.adapter.groupId>
-    <wildfly.container.adapter.version>5.0.1.Final</wildfly.container.adapter.version>
+    <wildfly.container.adapter.version>5.1.0.Final</wildfly.container.adapter.version>
 
-    <version.arquillian>1.7.0.Final</version.arquillian>
+    <version.arquillian>1.10.2.Final</version.arquillian>
+    <version.arquillian.jakarta>10.0.0.Final</version.arquillian.jakarta>
 
     <redirect.test.output>true</redirect.test.output>
 
-    <weld.version>5.1.0.Final</weld.version>
+    <weld.version>6.0.5.Final</weld.version>
   </properties>
 
   <!-- import shrinkwrap and arquillian bom for artifact versions,
@@ -53,6 +54,12 @@
         <version>${version.jakarta-ee-spec}</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.jboss.arquillian.protocol</groupId>
+        <artifactId>arquillian-protocol-servlet-jakarta</artifactId>
+        <version>${version.arquillian.jakarta}</version>
       </dependency>
 
       <dependency>
@@ -145,7 +152,6 @@
     <dependency>
       <groupId>jakarta.persistence</groupId>
       <artifactId>jakarta.persistence-api</artifactId>
-      <version>3.1.0</version>
       <scope>test</scope>
     </dependency>
 
@@ -322,6 +328,26 @@
           </execution>
         </executions>
       </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>add-test-resources</id>
+            <phase>generate-test-resources</phase>
+            <goals>
+              <goal>add-test-resource</goal>
+            </goals>
+            <configuration>
+              <resources>
+                <resource>
+                  <directory>${basedir}/src/test/resources</directory>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
   <profiles>
@@ -356,11 +382,10 @@
           <scope>test</scope>
         </dependency>
 
-        <!-- This dependency can be updated when arquillian releases the managed tomcat 10 artifact -->
         <dependency>
           <groupId>org.jboss.arquillian.container</groupId>
-          <artifactId>arquillian-tomcat-managed-8</artifactId>
-          <version>1.1.0.Final</version>
+          <artifactId>arquillian-tomcat-managed-10</artifactId>
+          <version>1.2.5.Final</version>
           <scope>test</scope>
         </dependency>
 

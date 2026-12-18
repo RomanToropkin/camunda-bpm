@@ -26,7 +26,6 @@ import kong.unirest.ObjectMapper;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
-import org.openqa.selenium.chrome.ChromeDriverService;
 
 import kong.unirest.HttpResponse;
 import kong.unirest.Unirest;
@@ -54,8 +53,6 @@ public abstract class AbstractWebIntegrationTest {
   protected String appBasePath;
   protected String appUrl;
   protected TestProperties testProperties;
-
-  protected static ChromeDriverService service;
 
   protected String httpPort;
   

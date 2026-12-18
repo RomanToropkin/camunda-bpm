@@ -21,8 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-import org.apache.tomcat.jdbc.pool.DataSource;
-import org.apache.tomcat.jdbc.pool.PoolProperties;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
 import org.camunda.bpm.engine.ProcessEngine;
 import org.camunda.bpm.engine.ProcessEngineConfiguration;
 import org.camunda.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
@@ -105,21 +105,16 @@ public class PerfTestProcessEngine {
 
   protected static javax.sql.DataSource createDatasource(Properties properties) {
 
-    PoolProperties p = new PoolProperties();
-    p.setUrl(properties.getProperty("databaseUrl"));
-    p.setDriverClassName(properties.getProperty("databaseDriver"));
-    p.setUsername(properties.getProperty("databaseUser"));
-    p.setPassword(properties.getProperty("databasePassword"));
+    HikariConfig config = new HikariConfig();
+    config.setJdbcUrl(properties.getProperty("databaseUrl"));
+    config.setDriverClassName(properties.getProperty("databaseDriver"));
+    config.setUsername(properties.getProperty("databaseUser"));
+    config.setPassword(properties.getProperty("databasePassword"));
 
-    p.setJmxEnabled(false);
+    config.setMaximumPoolSize(100);
+    config.setMinimumIdle(10);
 
-    p.setMaxActive(100);
-    p.setInitialSize(10);
-
-    DataSource datasource = new DataSource();
-    datasource.setPoolProperties(p);
-
-    return datasource;
+    return new HikariDataSource(config);
   }
 
 }

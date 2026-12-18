@@ -149,6 +149,20 @@
       </modules>
     </profile>
 
+    <profile>
+      <!-- Adds the Camunda Testcontainers JDBC providers to QA test classpaths
+           when database URLs use the jdbc:tc: protocol. -->
+      <id>testcontainers</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.camunda.bpm</groupId>
+          <artifactId>camunda-test-utils-testcontainers</artifactId>
+          <version>${project.version}</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+    </profile>
+
   </profiles>
 
 </project>

@@ -20,6 +20,16 @@
   </properties>
 
   <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <!-- Historical fixture: keep the legacy Java 11 target and exclude this module from the release 25 rule. -->
+          <release>11</release>
+        </configuration>
+      </plugin>
+    </plugins>
     <testSourceDirectory>${project.build.directory}/engine-test-sources</testSourceDirectory>
     <testResources>
       <testResource>
@@ -216,8 +226,10 @@
         </dependency>
 
         <dependency>
+          <!-- Keep the historical 7.23.0 fixture on its pinned WireMock 2.x branch. -->
           <groupId>com.github.tomakehurst</groupId>
           <artifactId>wiremock</artifactId>
+          <version>2.27.2</version>
           <scope>test</scope>
         </dependency>
         
@@ -411,7 +423,7 @@
               </excludes>
               <testFailureIgnore>false</testFailureIgnore>
               <redirectTestOutputToFile>true</redirectTestOutputToFile>
-              <argLine>-Xmx2g -Duser.language=en -Duser.region=US -XX:+HeapDumpOnOutOfMemoryError
+              <argLine>-Xmx2g -Duser.language=en -Duser.region=US -Duser.timezone=UTC -XX:+HeapDumpOnOutOfMemoryError
                 -XX:HeapDumpPath=${project.build.directory}/heap_dump.hprof
                 --add-opens=java.base/java.util=ALL-UNNAMED
                 --add-opens=java.base/java.lang=ALL-UNNAMED</argLine>
