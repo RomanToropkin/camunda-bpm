@@ -19,6 +19,8 @@
 
 В этом документе описаны удалённые артефакты, изменения API/пакетов и конфигурации, внесённые в ходе миграции Camunda Platform 7.24 на Java 25, Jakarta EE 11 и Spring Boot 4.2.
 
+Полное руководство по миграции: [JAVA-25-SPRING-BOOT-4.md](JAVA-25-SPRING-BOOT-4.md).
+
 ## Удалённые артефакты
 
 - `org.camunda.spin:camunda-spin-dataformat-xml-dom` (javax) удалён; используйте `org.camunda.spin:camunda-spin-dataformat-xml-dom-jakarta`. `camunda-spin-dataformat-all` теперь содержит затенённую (shaded) Jakarta-версию.

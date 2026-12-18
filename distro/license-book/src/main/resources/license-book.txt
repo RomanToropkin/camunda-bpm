@@ -1,7 +1,8 @@
 License Book for Camunda Platform 7.24.0
 
 This is a license book. It contains licensing information for third-party libraries which are used in this release of Camunda Platform 7.24.0
-(Document generated on: 2025-09-29)
+(Document generated on: 2026-12-17)
+Updated for the Java 25 / Jakarta EE 11 / Spring Boot 4.2 baseline.
 
 Introduction
 This Licensing Information document is a part of the program documentation and is intended to help you understand the license terms and copyright for third-party libraries associated with the Camunda Platform software.
@@ -936,16 +937,16 @@ The above copyright notice and this permission notice shall be included in all c
 
 
 ===========================================================================================
-ch.qos.logback:logback-classic:jar:1.5.18
-https://github.com/qos-ch/logback/tree/v_1.5.18
+ch.qos.logback:logback-classic:jar:1.6.6
+https://github.com/qos-ch/logback/tree/v_1.6.6
 
 Copyright (C) 1999-2024, QOS.ch. All rights reserved
 
 Licensed under EPL 1.0
 
 ===========================================================================================
-ch.qos.logback:logback-core:jar:1.5.18
-https://github.com/qos-ch/logback/tree/v_1.5.18
+ch.qos.logback:logback-core:jar:1.6.6
+https://github.com/qos-ch/logback/tree/v_1.6.6
 
 Copyright (C) 1999-2024, QOS.ch. All rights reserved.
 Licensed under EPL 1.0
@@ -957,7 +958,7 @@ Copyright 2015 jmrozanec
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-annotations:jar:2.15.2
+com.fasterxml.jackson.core:jackson-annotations:jar:2.21.8
 https://github.com/FasterXML/jackson-annotations
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -967,8 +968,8 @@ It is currently developed by a community of developers:
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-annotations:jar:2.19.2
-https://github.com/FasterXML/jackson-annotations/tree/2.19
+com.fasterxml.jackson.core:jackson-annotations:jar:2.21.8
+https://github.com/FasterXML/jackson-annotations/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 # Jackson JSON processor
@@ -996,7 +997,7 @@ from the source code management (SCM) system project uses.
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-core:jar:2.15.2
+com.fasterxml.jackson.core:jackson-core:jar:2.21.8
 https://github.com/FasterXML/jackson-core
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1006,8 +1007,8 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-core:jar:2.19.2
-https://github.com/FasterXML/jackson-core/tree/2.19
+com.fasterxml.jackson.core:jackson-core:jar:2.21.8
+https://github.com/FasterXML/jackson-core/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 # Jackson JSON processor
@@ -1035,7 +1036,7 @@ from the source code management (SCM) system project uses.
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-databind:jar:2.15.2
+com.fasterxml.jackson.core:jackson-databind:jar:2.21.8
 https://github.com/FasterXML/jackson-databind
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1045,8 +1046,8 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.core:jackson-databind:jar:2.19.2
-https://github.com/FasterXML/jackson-databind/tree/2.19
+com.fasterxml.jackson.core:jackson-databind:jar:2.21.8
+https://github.com/FasterXML/jackson-databind/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 # Jackson JSON processor
@@ -1074,7 +1075,7 @@ from the source code management (SCM) system project uses.
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.15.2
+com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.21.8
 https://github.com/FasterXML/jackson-dataformats-text
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1084,22 +1085,22 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.19.2
-https://github.com/FasterXML/jackson-dataformats-text/tree/2.19
+com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.21.8
+https://github.com/FasterXML/jackson-dataformats-text/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.19.2
-https://github.com/FasterXML/jackson-modules-java8/tree/2.19
+com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.8
+https://github.com/FasterXML/jackson-modules-java8/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.15.2
+com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.8
 https://github.com/FasterXML/jackson-modules-java8
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1109,14 +1110,14 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.19.2
-https://github.com/FasterXML/jackson-modules-java8/tree/2.19
+com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.8
+https://github.com/FasterXML/jackson-modules-java8/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base:jar:2.15.2
+com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base:jar:2.21.8
 https://github.com/FasterXML/jackson-jakarta-rs-providers
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1126,14 +1127,14 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base:jar:2.19.2
-https://github.com/FasterXML/jackson-jakarta-rs-providers/tree/2.19
+com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-base:jar:2.21.8
+https://github.com/FasterXML/jackson-jakarta-rs-providers/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider:jar:2.15.2
+com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider:jar:2.21.8
 https://github.com/FasterXML/jackson-jakarta-rs-providers
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1143,14 +1144,14 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider:jar:2.19.2
-https://github.com/FasterXML/jackson-jakarta-rs-providers/tree/2.19
+com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider:jar:2.21.8
+https://github.com/FasterXML/jackson-jakarta-rs-providers/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jaxrs:jackson-jaxrs-base:jar:2.15.2
+com.fasterxml.jackson.jaxrs:jackson-jaxrs-base:jar:2.21.8
 https://github.com/FasterXML/jackson-jaxrs-providers
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1160,7 +1161,7 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.jaxrs:jackson-jaxrs-json-provider:jar:2.15.2
+com.fasterxml.jackson.jaxrs:jackson-jaxrs-json-provider:jar:2.21.8
 https://github.com/FasterXML/jackson-jaxrs-providers
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1170,7 +1171,7 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:jar:2.15.2
+com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:jar:2.21.8
 https://github.com/FasterXML/jackson-modules-base
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1180,14 +1181,14 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:jar:2.19.2
-https://github.com/FasterXML/jackson-modules-base/tree/2.19
+com.fasterxml.jackson.module:jackson-module-jakarta-xmlbind-annotations:jar:2.21.8
+https://github.com/FasterXML/jackson-modules-base/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.module:jackson-module-jaxb-annotations:jar:2.15.2
+com.fasterxml.jackson.module:jackson-module-jaxb-annotations:jar:2.21.8
 https://github.com/FasterXML/jackson-modules-base
 Copyright 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Jackson is a high-performance, Free/Open Source JSON processing library.
@@ -1197,8 +1198,8 @@ It is currently developed by a community of developers: https://github.com/Faste
 Licensed under Apache 2.0
 
 ===========================================================================================
-com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.19.2
-https://github.com/FasterXML/jackson-modules-java8/tree/2.19
+com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.8
+https://github.com/FasterXML/jackson-modules-java8/tree/2.21.8
 
 Copyright: 2007-, Tatu Saloranta (tatu.saloranta@iki.fi)
 Licensed under Apache 2.0
@@ -1350,8 +1351,8 @@ Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved.
 Licensed under BSD-3-Clause
 
 ===========================================================================================
-com.zaxxer:HikariCP:jar:6.3.2
-https://github.com/brettwooldridge/HikariCP/tree/HikariCP-6.3.2
+com.zaxxer:HikariCP:jar:7.1.0
+https://github.com/brettwooldridge/HikariCP/tree/HikariCP-7.1.0
 Copyright (C) 2013, 2014 Brett Wooldridge
 Licensed under Apache 2.0
 
@@ -1530,7 +1531,7 @@ Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved.
 Licensed under BSD-3-Clause
 
 ===========================================================================================
-jakarta.activation:jakarta.activation-api:jar:2.1.3
+jakarta.activation:jakarta.activation-api:jar:2.1.4
 https://github.com/jakartaee/jaf-api/tree/2.1.3
 Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved.
 Licensed under BSD-3-Clause
@@ -1564,13 +1565,13 @@ Copyright (C) Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL 2.0
 
 ===========================================================================================
-jakarta.annotation:jakarta.annotation-api:jar:2.1.1
+jakarta.annotation:jakarta.annotation-api:jar:3.0.0
 https://github.com/eclipse-ee4j/common-annotations-api
 Copyright (c) Jakarta Annotations™
 Licensed under EPL 2.0
 
 ===========================================================================================
-jakarta.el:jakarta.el-api:jar:4.0.0
+jakarta.el:jakarta.el-api:jar:6.0.1
 https://github.com/jakartaee/expression-language/tree/master
 Copyright (c) Jakarta Annotations™
 Licensed under EPL 2.0
@@ -1582,7 +1583,7 @@ Copyright (c) Eclipse Jakarta Dependency Injection project. All content is the p
 Licensed under Apache 2.0
 
 ===========================================================================================
-jakarta.servlet:jakarta.servlet-api:jar:6.0.0
+jakarta.servlet:jakarta.servlet-api:jar:6.1.0
 https://github.com/jakartaee/servlet/tree/6.0.0-RELEASE
 Copyright (c) 1997, 2021 Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL 2.0
@@ -1628,7 +1629,7 @@ Copyright (C) Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL 2.0
 
 ===========================================================================================
-jakarta.ws.rs:jakarta.ws.rs-api:jar:3.1.0
+jakarta.ws.rs:jakarta.ws.rs-api:jar:4.0.0
 https://github.com/eclipse-ee4j/jaxrs-api
 Copyright: Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL 2.0
@@ -1654,7 +1655,7 @@ Copyright (c) 2018 Oracle and/or its affiliates. All rights reserved
 Licensed under BSD-3-Clause
 
 ===========================================================================================
-jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.2
+jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5
 https://github.com/jakartaee/jaxb-api/tree/4.0.2
 Copyright (c) 1997, 2024 Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL 2.0
@@ -1699,8 +1700,8 @@ The Apache Software Foundation (https://www.apache.org/).
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-datetime:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-datetime
+org.apache.groovy:groovy-datetime:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-datetime
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1719,8 +1720,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-dateutil:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-dateutil
+org.apache.groovy:groovy-dateutil:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-dateutil
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1739,8 +1740,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-json:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-json
+org.apache.groovy:groovy-json:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-json
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1759,8 +1760,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-jsr223:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-jsr223
+org.apache.groovy:groovy-jsr223:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-jsr223
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1779,8 +1780,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-templates:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-templates
+org.apache.groovy:groovy-templates:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-templates
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1799,8 +1800,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy-xml:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22/subprojects/groovy-xml
+org.apache.groovy:groovy-xml:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3/subprojects/groovy-xml
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1819,8 +1820,8 @@ http://creativecommons.org/licenses/by/2.5/
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.groovy:groovy:jar:4.0.22
-https://github.com/apache/groovy/tree/GROOVY_4_0_22
+org.apache.groovy:groovy:jar:5.1.3
+https://github.com/apache/groovy/tree/GROOVY_5_1_3
 Copyright 2003-2023 The Apache Software Foundation
 Licensed under Apache 2.0
 Notice
@@ -1959,29 +1960,29 @@ Copyright 2011 LMAX Ltd.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.44
-https://github.com/apache/tomcat/tree/10.1.44
+org.apache.tomcat.embed:tomcat-embed-core:jar:11.0.27
+https://github.com/apache/tomcat/tree/11.0.27
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.44
-https://github.com/apache/tomcat/tree/10.1.44
+org.apache.tomcat.embed:tomcat-embed-el:jar:11.0.27
+https://github.com/apache/tomcat/tree/11.0.27
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.44
-https://github.com/apache/tomcat/tree/10.1.44
+org.apache.tomcat.embed:tomcat-embed-websocket:jar:11.0.27
+https://github.com/apache/tomcat/tree/11.0.27
 
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.apache.tomcat:tomcat:tar.gz:10.1.43
-https://github.com/apache/tomcat/tree/10.1.43
+org.apache.tomcat:tomcat:tar.gz:11.0.27
+https://github.com/apache/tomcat/tree/11.0.27
 Copyright 1999-2025 The Apache Software Foundation
 Licensed under Apache 2.0
 
@@ -2223,40 +2224,40 @@ Copyright (c) 2010, 2025 Oracle and/or its affiliates. All rights reserved.
 Licensed under EPL-2.0
 
 ===========================================================================================
-org.graalvm.js:js-scriptengine:jar:21.3.12
-https://github.com/oracle/graaljs/tree/release/graal-vm/21.3
+org.graalvm.js:js-scriptengine:jar:25.6.5.1
+https://github.com/oracle/graaljs/tree/release/graal-vm/25.6
 
 Copyright (c) 2019, Oracle and/or its affiliates.
 
 Licensed under UPL
 
 ===========================================================================================
-org.graalvm.js:js:jar:21.3.12
-https://github.com/oracle/graaljs/tree/release/graal-vm/21.3
+org.graalvm.js:js:jar:25.6.5.1
+https://github.com/oracle/graaljs/tree/release/graal-vm/25.6
 
 Copyright (c) 2019, Oracle and/or its affiliates.
 
 Licensed under UPL
 
 ===========================================================================================
-org.graalvm.regex:regex:jar:21.3.12
-https://github.com/oracle/graal/tree/graal-21.3.12/regex
+org.graalvm.regex:regex:jar:25.6.5.1
+https://github.com/oracle/graal/tree/graal-25.6.5.1/regex
 
 Copyright (c) 2019, Oracle and/or its affiliates.
 
 Licensed under UPL
 
 ===========================================================================================
-org.graalvm.sdk:graal-sdk:jar:21.3.12
-https://github.com/oracle/graal/tree/graal-21.3.12/sdk
+org.graalvm.sdk:graal-sdk:jar:25.6.5.1
+https://github.com/oracle/graal/tree/graal-25.6.5.1/sdk
 
 Copyright (c) 2019, Oracle and/or its affiliates.
 
 Licensed under UPL
 
 ===========================================================================================
-org.graalvm.truffle:truffle-api:jar:21.3.12
-https://github.com/oracle/graal/tree/graal-21.3.12/truffle
+org.graalvm.truffle:truffle-api:jar:25.6.5.1
+https://github.com/oracle/graal/tree/graal-25.6.5.1/truffle
 
 Copyright (c) 2019, Oracle and/or its affiliates.
 
@@ -2301,14 +2302,14 @@ Copyright 2023 Red Hat, Inc.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.jboss.resteasy:resteasy-core-spi:jar:6.2.3.Final
-https://github.com/resteasy/resteasy/tree/6.2.3.Final/resteasy-core-spi
+org.jboss.resteasy:resteasy-core-spi:jar:7.0.7.Final
+https://github.com/resteasy/resteasy/tree/7.0.7.Final/resteasy-core-spi
 Copyright 2010 Red Hat, Inc.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.jboss.resteasy:resteasy-core:jar:6.2.3.Final
-https://github.com/resteasy/resteasy/tree/6.2.3.Final//resteasy-core
+org.jboss.resteasy:resteasy-core:jar:7.0.7.Final
+https://github.com/resteasy/resteasy/tree/7.0.7.Final//resteasy-core
 Copyright 2013 Red Hat, Inc., and individual contributors
 Licensed under Apache 2.0
 
@@ -2517,7 +2518,7 @@ This software includes projects with other licenses -- see `doc/LICENSE.md`.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.slf4j:jul-to-slf4j:jar:2.0.17
+org.slf4j:jul-to-slf4j:jar:2.0.20
 http://www.slf4j.org/index.html
 Copyright (c) 2004-2022 QOS.ch Sarl (Switzerland)
 
@@ -2542,7 +2543,7 @@ Copyright (c) 2004-2017 QOS.ch
 Licensed under MIT
 
 ===========================================================================================
-org.slf4j:slf4j-api:jar:2.0.17
+org.slf4j:slf4j-api:jar:2.0.20
 http://www.slf4j.org/index.html
 Copyright (c) 2004-2023 QOS.ch
 Licensed under MIT
@@ -2554,325 +2555,325 @@ Copyright (c) 2004-2017 QOS.ch
 Licensed under MIT
 
 ===========================================================================================
-org.springframework.boot:spring-boot-autoconfigure:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-autoconfigure
+org.springframework.boot:spring-boot-autoconfigure:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-autoconfigure
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-jdbc:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-jdbc
+org.springframework.boot:spring-boot-starter-jdbc:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-jdbc
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-jersey:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-jersey
+org.springframework.boot:spring-boot-starter-jersey:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-jersey
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-json:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-json
+org.springframework.boot:spring-boot-starter-json:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-json
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-logging:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-logging
+org.springframework.boot:spring-boot-starter-logging:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-logging
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-oauth2-client:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-oauth2-client
+org.springframework.boot:spring-boot-starter-oauth2-client:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-oauth2-client
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-security:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-security
+org.springframework.boot:spring-boot-starter-security:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-security
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-tomcat
+org.springframework.boot:spring-boot-starter-tomcat:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-tomcat
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-validation:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-validation
+org.springframework.boot:spring-boot-starter-validation:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-validation
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter-web:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-web
+org.springframework.boot:spring-boot-starter-web:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-web
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot-starter:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter-jdbc
+org.springframework.boot:spring-boot-starter:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter-jdbc
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.boot:spring-boot:jar:3.5.5
-https://github.com/spring-projects/spring-boot/tree/v3.5.5/spring-boot-project/spring-boot-starters/spring-boot-starter
+org.springframework.boot:spring-boot:jar:4.2.0
+https://github.com/spring-projects/spring-boot/tree/v4.2.0/spring-boot-project/spring-boot-starters/spring-boot-starter
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-config:jar:6.5.3
+org.springframework.security:spring-security-config:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/config
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-core:jar:6.5.3
+org.springframework.security:spring-security-core:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/core
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-crypto:jar:6.5.3
+org.springframework.security:spring-security-crypto:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/crypto
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-oauth2-client:jar:6.5.3
+org.springframework.security:spring-security-oauth2-client:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/oauth2/oauth2-client
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-oauth2-core:jar:6.5.3
+org.springframework.security:spring-security-oauth2-core:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/oauth2/oauth2-core
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-oauth2-jose:jar:6.5.3
+org.springframework.security:spring-security-oauth2-jose:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/oauth2/oauth2-jose
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework.security:spring-security-web:jar:6.5.3
+org.springframework.security:spring-security-web:jar:7.2.0
 https://github.com/spring-projects/spring-security/tree/6.5.3/web
 
 Copyright 2012-present the original author or authors.
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-aop:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-aop
+org.springframework:spring-aop:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-aop
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-aop:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-aop
+org.springframework:spring-aop:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-aop
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-beans:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-beans
+org.springframework:spring-beans:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-beans
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-beans:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-beans
+org.springframework:spring-beans:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-beans
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-context:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-context
+org.springframework:spring-context:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-context
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-context:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-context
+org.springframework:spring-context:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-context
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-core:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-core
+org.springframework:spring-core:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-core
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-core:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-core
+org.springframework:spring-core:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-core
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-expression:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-expression
+org.springframework:spring-expression:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-expression
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-expression:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-expression
+org.springframework:spring-expression:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-expression
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-jcl:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-jcl
+org.springframework:spring-jcl:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-jcl
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-jcl:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-jcl
+org.springframework:spring-jcl:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-jcl
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-jdbc:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-jdbc
+org.springframework:spring-jdbc:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-jdbc
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-jdbc:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-jdbc
+org.springframework:spring-jdbc:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-jdbc
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-orm:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-orm
+org.springframework:spring-orm:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-orm
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-orm:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-orm
+org.springframework:spring-orm:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-orm
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-tx:jar:5.3.39
-https://github.com/spring-projects/spring-framework/tree/v5.3.39/spring-tx
+org.springframework:spring-tx:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-tx
 
 Copyright: various authors
 
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-tx:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-tx
+org.springframework:spring-tx:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-tx
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-web:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-web
+org.springframework:spring-web:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-web
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.springframework:spring-webmvc:jar:6.2.10
-https://github.com/spring-projects/spring-framework/tree/v6.2.10/spring-webmvc
+org.springframework:spring-webmvc:jar:7.1.0
+https://github.com/spring-projects/spring-framework/tree/v7.1.0/spring-webmvc
 
 Copyright 2002-present the original author or authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-common-ee-dependency-management:pom:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/boms/common-ee
+org.wildfly:wildfly-common-ee-dependency-management:pom:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/boms/common-ee
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-common-expansion-dependency-management:pom:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/boms/common-expansion
+org.wildfly:wildfly-common-expansion-dependency-management:pom:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/boms/common-expansion
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-dist:tar.gz:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/dist
+org.wildfly:wildfly-dist:tar.gz:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/dist
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-galleon-pack:zip:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/galleon-pack
+org.wildfly:wildfly-galleon-pack:zip:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/galleon-pack
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-standard-ee-bom:pom:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/boms/standard-ee
+org.wildfly:wildfly-standard-ee-bom:pom:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/boms/standard-ee
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
 
 ===========================================================================================
-org.wildfly:wildfly-standard-expansion-bom:pom:37.0.0.Final
-https://github.com/wildfly/wildfly/tree/37.0.0.Final/boms/standard-expansion
+org.wildfly:wildfly-standard-expansion-bom:pom:42.0.1.Final
+https://github.com/wildfly/wildfly/tree/42.0.1.Final/boms/standard-expansion
 
 Copyright The WildFly Authors
 Licensed under Apache 2.0
