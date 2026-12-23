@@ -116,7 +116,18 @@
           <groupId>org.ow2.asm</groupId>
           <artifactId>asm</artifactId>
         </exclusion>
+        <exclusion>
+          <groupId>com.vaadin.external.google</groupId>
+          <artifactId>android-json</artifactId>
+        </exclusion>
       </exclusions>
+    </dependency>
+
+    <!-- Replaces the vulnerable android-json implementation pulled by jsonassert. -->
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <scope>test</scope>
     </dependency>
     
     <!-- Required to Run JUnit4 tests -->

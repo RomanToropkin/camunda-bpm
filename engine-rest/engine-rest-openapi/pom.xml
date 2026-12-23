@@ -23,12 +23,12 @@
     <!-- properties versions used by the openapi client -->
     <!-- update them during openapi.generator version update  -->
     <gson-fire-version>1.9.0</gson-fire-version>
-    <okhttp-version>4.12.0</okhttp-version>
+    <okhttp-version>5.5.1</okhttp-version>
     <gson-version>2.10.1</gson-version>
-    <commons-lang3-version>3.18.0</commons-lang3-version>
+    <commons-lang3-version>3.22.0</commons-lang3-version>
     <jackson-databind-nullable-version>0.2.6</jackson-databind-nullable-version>
     <jakarta-annotation-version>3.0.0</jakarta-annotation-version>
-    <openapi-wiremock-version>3.13.2</openapi-wiremock-version>
+    <openapi-wiremock-version>3.13.3</openapi-wiremock-version>
   </properties>
 
   <dependencies>
