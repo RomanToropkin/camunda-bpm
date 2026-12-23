@@ -138,26 +138,28 @@
 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-dependency-plugin</artifactId>
+        <artifactId>maven-resources-plugin</artifactId>
         <executions>
           <execution>
-            <id>unpack</id>
+            <id>copy-engine-sql-resources</id>
             <phase>generate-resources</phase>
             <goals>
-              <goal>unpack</goal>
+              <goal>copy-resources</goal>
             </goals>
             <configuration>
-              <artifactItems>
-                <artifactItem>
-                  <groupId>org.camunda.bpm</groupId>
-                  <artifactId>camunda-engine</artifactId>
-                  <version>${project.version}</version>
-                  <type>jar</type>
-                  <overWrite>true</overWrite>
-                  <outputDirectory>target/camunda-engine-${project.version}</outputDirectory>
-                </artifactItem>
-              </artifactItems>
-              <includes>**/create/*.sql, **/drop/*.sql, **/upgrade/*.sql, **/liquibase/**/*</includes>
+              <outputDirectory>${project.build.directory}/camunda-engine-${project.version}</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/../../engine/src/main/resources</directory>
+                  <filtering>false</filtering>
+                  <includes>
+                    <include>org/camunda/bpm/engine/db/create/*.sql</include>
+                    <include>org/camunda/bpm/engine/db/drop/*.sql</include>
+                    <include>org/camunda/bpm/engine/db/upgrade/*.sql</include>
+                    <include>org/camunda/bpm/engine/db/liquibase/**/*</include>
+                  </includes>
+                </resource>
+              </resources>
             </configuration>
           </execution>
         </executions>

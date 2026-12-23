@@ -53,29 +53,53 @@
         </executions>
       </plugin>
       <plugin>
+        <!--
+          The relocated jakarta.el API is part of camunda-juel's effective API.
+          Build the shaded artifact during compile so reactor dependents can
+          compile against it even when only the compile phase is requested;
+          the package-phase default-jar execution is therefore disabled.
+        -->
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
+        <artifactId>maven-jar-plugin</artifactId>
         <executions>
           <execution>
-            <phase>package</phase>
+            <id>default-jar</id>
+            <phase>none</phase>
+          </execution>
+          <execution>
+            <id>jar-for-reactor</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <configuration>
+          <promoteTransitiveDependencies>true</promoteTransitiveDependencies>
+          <shadeSourcesContent>true</shadeSourcesContent>
+          <artifactSet>
+            <includes>
+              <include>jakarta.el:jakarta.el-api</include>
+            </includes>
+          </artifactSet>
+          <relocations>
+            <relocation>
+              <pattern>jakarta.el</pattern>
+              <shadedPattern>org.camunda.bpm.impl.juel.jakarta.el</shadedPattern>
+            </relocation>
+          </relocations>
+        </configuration>
+        <executions>
+          <execution>
+            <id>default</id>
+            <phase>compile</phase>
             <goals>
               <goal>shade</goal>
             </goals>
-            <configuration>
-              <promoteTransitiveDependencies>true</promoteTransitiveDependencies>
-              <shadeSourcesContent>true</shadeSourcesContent>
-              <artifactSet>
-                <includes>
-                  <include>jakarta.el:jakarta.el-api</include>
-                </includes>
-              </artifactSet>
-              <relocations>
-                <relocation>
-                  <pattern>jakarta.el</pattern>
-                  <shadedPattern>org.camunda.bpm.impl.juel.jakarta.el</shadedPattern>
-                </relocation>
-              </relocations>
-            </configuration>
           </execution>
         </executions>
       </plugin>

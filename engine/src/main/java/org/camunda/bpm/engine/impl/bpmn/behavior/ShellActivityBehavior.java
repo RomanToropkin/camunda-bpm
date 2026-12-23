@@ -103,6 +103,8 @@ public class ShellActivityBehavior extends AbstractBpmnActivityBehavior {
     if (arg5Str != null)
       argList.add(arg5Str);
 
+    // BPMN shell task intentionally executes the command and arguments configured in the process model.
+    // nosemgrep: java.lang.security.audit.command-injection-process-builder.command-injection-process-builder
     ProcessBuilder processBuilder = new ProcessBuilder(argList);
 
     try {

@@ -54,7 +54,7 @@
         <executions>
           <execution>
             <id>unpack</id>
-            <phase>process-sources</phase>
+            <phase>prepare-package</phase>
             <goals>
               <goal>unpack</goal>
             </goals>
@@ -80,7 +80,7 @@
         <version>1.8</version>
         <executions>
           <execution>
-            <phase>generate-resources</phase>
+            <phase>prepare-package</phase>
             <configuration>
             <skip>${skip.frontend.build}</skip>
               <target>

@@ -17,9 +17,8 @@
 package org.camunda.bpm.qa.upgrade.scenarios.job;
 
 import java.sql.Connection;
-import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 import org.apache.ibatis.session.SqlSession;
 import org.camunda.bpm.engine.ProcessEngine;
@@ -52,35 +51,23 @@ public class JobMigrationScenario {
         commandExecutor.execute(new Command<Void>() {
           public Void execute(CommandContext commandContext) {
             Connection connection = null;
-            Statement statement = null;
-            ResultSet rs = null;
 
             try {
               SqlSession sqlSession = commandContext.getDbSqlSession().getSqlSession();
               connection = sqlSession.getConnection();
-              statement = connection
-                  .createStatement();
-              statement.executeUpdate("INSERT INTO ACT_RU_JOB(ID_, REV_, RETRIES_, TYPE_, EXCLUSIVE_, HANDLER_TYPE_) " +
-                  "VALUES (" +
-                  "'" + scenarioName + "'," +
-                  "1," +
-                  "3," +
-                  "'timer'," +
-                  DbSqlSessionFactory.databaseSpecificTrueConstant.get(engineConfiguration.getDatabaseType()) + "," +
-                  "'" + TimerStartEventJobHandler.TYPE + "'" +
-                  ")");
+              String sql = "INSERT INTO ACT_RU_JOB(ID_, REV_, RETRIES_, TYPE_, EXCLUSIVE_, HANDLER_TYPE_) " +
+                  "VALUES (?, 1, 3, 'timer', " +
+                  DbSqlSessionFactory.databaseSpecificTrueConstant.get(engineConfiguration.getDatabaseType()) + ", ?)";
+              try (PreparedStatement statement = connection.prepareStatement(sql)) {
+                statement.setString(1, scenarioName);
+                statement.setString(2, TimerStartEventJobHandler.TYPE);
+                statement.executeUpdate();
+              }
               connection.commit();
-              statement.close();
             } catch (SQLException e) {
               throw new RuntimeException(e);
             } finally {
               try {
-                if (statement != null) {
-                  statement.close();
-                }
-                if (rs != null) {
-                  rs.close();
-                }
                 if (connection != null) {
                   connection.close();
                 }

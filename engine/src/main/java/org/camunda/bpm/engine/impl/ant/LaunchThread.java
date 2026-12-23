@@ -72,6 +72,8 @@ public class LaunchThread extends Thread {
     } else {
       task.log("not waiting for a launch completion msg.");
     }
+    // Build-time Ant task launcher; the command is supplied by the build, not by end users.
+    // nosemgrep: java.lang.security.audit.command-injection-process-builder.command-injection-process-builder
     ProcessBuilder processBuilder = new ProcessBuilder(cmd)
       .redirectErrorStream(true)
       .directory(dir);
